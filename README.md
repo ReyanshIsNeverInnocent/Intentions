@@ -24,7 +24,7 @@ Open [localhost:3000](http://localhost:3000) and press play.
 
 ## Upload media
 
-Copy `.env.example` to `.env.local` and add your Supabase secret key. Keep local media in `public/audio`, `public/lyrics`, and `public/covers`; Git ignores those files. Run `npm run upload:media` to upload them, or pass specific paths after `--`. Add new track metadata in `src/data/tracks.ts`.
+Copy `.env.example` to `.env.local` and add your Supabase secret key. Keep local media in `public/audio`, `public/lyrics`, and `public/covers`; Git ignores audio, LRC, and cover files, while YAML lyric files are tracked. LRC lyrics sync by line; YAML lyrics support word-level timing. Run `npm run upload:media` to upload media, or pass specific paths after `--`. Add new track metadata in `src/data/tracks.ts`.
 
 ## Supabase availability
 

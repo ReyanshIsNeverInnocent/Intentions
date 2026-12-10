@@ -17,6 +17,7 @@ import {
   X
 } from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { parse as parseYaml } from "yaml";
 import {
   EMPTY_LYRIC_LINE,
   PLAYER_BRAND_TAGLINE,
@@ -25,7 +26,7 @@ import {
   PLAYER_SETTINGS_STORAGE_KEY
 } from "@/config/player";
 import { tracks } from "@/data/tracks";
-import type { LyricLine, Track } from "@/types/music";
+import type { LyricLine, LyricWord, Track } from "@/types/music";
 
 type PropsWithTrack = { track: Track };
 
@@ -98,6 +99,63 @@ function parseLrc(content: string): LyricLine[] {
   });
 }
 
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === "object" && value !== null && !Array.isArray(value);
+}
+
+function parseYamlLyrics(content: string): LyricLine[] {
+  const document: unknown = parseYaml(content);
+  if (!isRecord(document) || !Array.isArray(document.lines)) {
+    throw new Error("Invalid YAML lyrics document.");
+  }
+
+  return document.lines.map((value): LyricLine => {
+    if (
+      !isRecord(value) ||
+      typeof value.text !== "string" ||
+      typeof value.start_ms !== "number" ||
+      !Number.isFinite(value.start_ms) ||
+      typeof value.end_ms !== "number" ||
+      !Number.isFinite(value.end_ms) ||
+      value.start_ms < 0 ||
+      value.end_ms < value.start_ms ||
+      !Array.isArray(value.words) ||
+      value.words.length === 0
+    ) {
+      throw new Error("Invalid YAML lyric line.");
+    }
+
+    const startMs = value.start_ms;
+    const endMs = value.end_ms;
+    let previousWordTime = startMs;
+    const words = value.words.map((word): LyricWord => {
+      if (
+        !isRecord(word) ||
+        typeof word.text !== "string" ||
+        typeof word.start_ms !== "number" ||
+        !Number.isFinite(word.start_ms) ||
+        word.start_ms < previousWordTime ||
+        word.start_ms > endMs
+      ) {
+        throw new Error("Invalid YAML lyric word.");
+      }
+
+      previousWordTime = word.start_ms;
+      return { text: word.text, time: word.start_ms / 1000 };
+    });
+
+    if (words.map((word) => word.text).join("") !== value.text) {
+      throw new Error("YAML lyric words must match their line text.");
+    }
+
+    return {
+      text: value.text,
+      time: startMs / 1000,
+      words
+    };
+  });
+}
+
 function formatTime(seconds: number): string {
   if (!Number.isFinite(seconds) || seconds < 0) return "0:00";
   return `${Math.floor(seconds / 60)}:${Math.floor(seconds % 60).toString().padStart(2, "0")}`;
@@ -151,6 +209,10 @@ function LyricsText({ lines, currentTime, duration, loading, error, compact = fa
           const isActive = lineIndex === activeIndex;
           const isSeparator = line.text === EMPTY_LYRIC_LINE;
           const lineState = isActive ? " active" : lineIndex < activeIndex && !isSeparator ? " past" : " future";
+          let activeWordIndex = -1;
+          line.words?.forEach((word, wordIndex) => {
+            if (word.time <= currentTime) activeWordIndex = wordIndex;
+          });
           return (
             <button
               type="button"
@@ -164,7 +226,18 @@ function LyricsText({ lines, currentTime, duration, loading, error, compact = fa
                 if (line.time !== null) onSeek?.(line.time);
               }}
             >
-              <span className="lyric-content">{line.text}</span>
+              <span className="lyric-content">
+                {line.words
+                  ? line.words.map((word, wordIndex) => (
+                    <span
+                      className={`lyric-word${wordIndex === activeWordIndex ? " active" : wordIndex < activeWordIndex ? " past" : " future"}`}
+                      key={`${word.time}-${wordIndex}`}
+                    >
+                      {word.text}
+                    </span>
+                  ))
+                  : line.text}
+              </span>
             </button>
           );
         })}
@@ -531,7 +604,11 @@ export default function HomePage() {
         if (!response.ok) throw new Error(`Lyrics request failed with status ${response.status}`);
         return response.text();
       })
-      .then((content) => setLyricLines(parseLrc(content)))
+      .then((content) => setLyricLines(
+        currentTrack.lyricsFile?.toLowerCase().endsWith(".yaml")
+          ? parseYamlLyrics(content)
+          : parseLrc(content)
+      ))
       .catch(() => {
         if (!controller.signal.aborted) setLyricsError("Couldn't load this song's lyrics file.");
       })

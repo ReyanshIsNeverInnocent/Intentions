@@ -12,6 +12,7 @@ const mediaFolders = ["audio", "lyrics", "covers"];
 const contentTypes = {
   ".jpg": "image/jpeg",
   ".lrc": "text/plain; charset=utf-8",
+  ".yaml": "application/yaml; charset=utf-8",
   ".mp3": "audio/mpeg",
   ".png": "image/png"
 };
@@ -38,7 +39,7 @@ function getObjectKey(relativePath) {
   const extension = path.extname(fileName ?? "").toLowerCase();
   const validFolder =
     (folder === "audio" && extension === ".mp3") ||
-    (folder === "lyrics" && extension === ".lrc") ||
+    (folder === "lyrics" && [".lrc", ".yaml"].includes(extension)) ||
     (folder === "covers" && [".jpg", ".png"].includes(extension));
 
   if (extra.length || !validFolder || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(path.basename(fileName ?? "", extension))) {

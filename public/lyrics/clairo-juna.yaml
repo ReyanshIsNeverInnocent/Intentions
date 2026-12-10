@@ -1,0 +1,430 @@
+version: '1.0'
+metadata:
+  title: Juna
+  artist: Clairo
+  album: Juna
+  duration_ms: 195000
+  instrumental: false
+  language: en
+lines:
+- text: Ooh-ooh, ooh
+  start_ms: 1350
+  end_ms: 6747
+  words:
+  - text: Ooh-
+    start_ms: 1350
+  - text: 'ooh, '
+    start_ms: 1840
+  - text: ooh
+    start_ms: 3184
+- text: Come to me slowly
+  start_ms: 9660
+  end_ms: 11904
+  words:
+  - text: 'Come '
+    start_ms: 9660
+  - text: 'to '
+    start_ms: 10030
+  - text: 'me '
+    start_ms: 10350
+  - text: slowly
+    start_ms: 10906
+- text: It's when you talk close enough
+  start_ms: 14720
+  end_ms: 16713
+  words:
+  - text: 'It''s '
+    start_ms: 14720
+  - text: 'when '
+    start_ms: 15133
+  - text: 'you '
+    start_ms: 15345
+  - text: 'talk '
+    start_ms: 15578
+  - text: 'close '
+    start_ms: 15948
+  - text: enough
+    start_ms: 16358
+- text: That I feel it on my skin
+  start_ms: 17750
+  end_ms: 20935
+  words:
+  - text: 'That '
+    start_ms: 17750
+  - text: 'I '
+    start_ms: 17948
+  - text: 'feel '
+    start_ms: 17986
+  - text: 'it '
+    start_ms: 18154
+  - text: 'on '
+    start_ms: 18487
+  - text: 'my '
+    start_ms: 18964
+  - text: skin
+    start_ms: 19438
+- text: Breathe it in
+  start_ms: 22530
+  end_ms: 23665
+  words:
+  - text: 'Breathe '
+    start_ms: 22530
+  - text: 'it '
+    start_ms: 23092
+  - text: in
+    start_ms: 23275
+- text: Most of these days (most of these days) I don't get too intimate
+  start_ms: 26720
+  end_ms: 29544
+  words:
+  - text: 'Most '
+    start_ms: 26720
+  - text: 'of '
+    start_ms: 26763
+  - text: 'these '
+    start_ms: 26811
+  - text: 'days '
+    start_ms: 27010
+  - text: '(most '
+    start_ms: 27370
+  - text: 'of '
+    start_ms: 27428
+  - text: 'these '
+    start_ms: 27462
+  - text: 'days) '
+    start_ms: 27736
+  - text: 'I '
+    start_ms: 27855
+  - text: 'don''t '
+    start_ms: 27911
+  - text: 'get '
+    start_ms: 28286
+  - text: 'too '
+    start_ms: 28395
+  - text: intimate
+    start_ms: 28616
+- text: Why would I let you in? (Why would I let you in?)
+  start_ms: 31840
+  end_ms: 35283
+  words:
+  - text: 'Why '
+    start_ms: 31840
+  - text: 'would '
+    start_ms: 31913
+  - text: 'I '
+    start_ms: 32093
+  - text: 'let '
+    start_ms: 32415
+  - text: 'you '
+    start_ms: 32613
+  - text: 'in? '
+    start_ms: 32833
+  - text: '(Why '
+    start_ms: 33071
+  - text: 'would '
+    start_ms: 33307
+  - text: 'I '
+    start_ms: 33435
+  - text: 'let '
+    start_ms: 33486
+  - text: 'you '
+    start_ms: 34666
+  - text: in?)
+    start_ms: 34739
+- text: But I think again
+  start_ms: 35500
+  end_ms: 37268
+  words:
+  - text: 'But '
+    start_ms: 35500
+  - text: 'I '
+    start_ms: 35796
+  - text: 'think '
+    start_ms: 36003
+  - text: again
+    start_ms: 36425
+- text: I don't even try
+  start_ms: 40100
+  end_ms: 44020
+  words:
+  - text: 'I '
+    start_ms: 40100
+  - text: 'don''t '
+    start_ms: 41616
+  - text: 'even '
+    start_ms: 42579
+  - text: try
+    start_ms: 43146
+- text: I don't have to think
+  start_ms: 45410
+  end_ms: 48091
+  words:
+  - text: 'I '
+    start_ms: 45410
+  - text: 'don''t '
+    start_ms: 45579
+  - text: 'have '
+    start_ms: 46080
+  - text: 'to '
+    start_ms: 46446
+  - text: think
+    start_ms: 46727
+- text: With you, there's no pretending
+  start_ms: 48820
+  end_ms: 52826
+  words:
+  - text: 'With '
+    start_ms: 48820
+  - text: 'you, '
+    start_ms: 49082
+  - text: 'there''s '
+    start_ms: 49295
+  - text: 'no '
+    start_ms: 49808
+  - text: pretending
+    start_ms: 50011
+- text: You know me, you know me (ooh)
+  start_ms: 53630
+  end_ms: 62761
+  words:
+  - text: 'You '
+    start_ms: 53630
+  - text: 'know '
+    start_ms: 53756
+  - text: 'me, '
+    start_ms: 53963
+  - text: 'you '
+    start_ms: 57032
+  - text: 'know '
+    start_ms: 57457
+  - text: 'me '
+    start_ms: 58617
+  - text: (ooh)
+    start_ms: 61233
+- text: And I just might know you too, ooh
+  start_ms: 64190
+  end_ms: 72918
+  words:
+  - text: 'And '
+    start_ms: 64190
+  - text: 'I '
+    start_ms: 64411
+  - text: 'just '
+    start_ms: 64774
+  - text: 'might '
+    start_ms: 65254
+  - text: 'know '
+    start_ms: 65970
+  - text: 'you '
+    start_ms: 66439
+  - text: 'too, '
+    start_ms: 68123
+  - text: ooh
+    start_ms: 69930
+- text: Come to me ready
+  start_ms: 77790
+  end_ms: 80219
+  words:
+  - text: 'Come '
+    start_ms: 77790
+  - text: 'to '
+    start_ms: 78277
+  - text: 'me '
+    start_ms: 78601
+  - text: ready
+    start_ms: 79294
+- text: (You make me wanna) go dancing
+  start_ms: 82570
+  end_ms: 84598
+  words:
+  - text: '(You '
+    start_ms: 82570
+  - text: 'make '
+    start_ms: 82688
+  - text: 'me '
+    start_ms: 82870
+  - text: 'wanna) '
+    start_ms: 82991
+  - text: 'go '
+    start_ms: 83841
+  - text: dancing
+    start_ms: 84097
+- text: (You make me wanna) try on feminine
+  start_ms: 85250
+  end_ms: 86628
+  words:
+  - text: '(You '
+    start_ms: 85250
+  - text: 'make '
+    start_ms: 85293
+  - text: 'me '
+    start_ms: 85384
+  - text: 'wanna) '
+    start_ms: 85433
+  - text: 'try '
+    start_ms: 85640
+  - text: 'on '
+    start_ms: 86021
+  - text: feminine
+    start_ms: 86205
+- text: (You make me wanna) go buy a new dress
+  start_ms: 87700
+  end_ms: 90720
+  words:
+  - text: '(You '
+    start_ms: 87700
+  - text: 'make '
+    start_ms: 87796
+  - text: 'me '
+    start_ms: 87963
+  - text: 'wanna) '
+    start_ms: 88081
+  - text: 'go '
+    start_ms: 89000
+  - text: 'buy '
+    start_ms: 89293
+  - text: 'a '
+    start_ms: 89712
+  - text: 'new '
+    start_ms: 89845
+  - text: dress
+    start_ms: 90257
+- text: (You make me wanna) slip off a new dress
+  start_ms: 90930
+  end_ms: 94235
+  words:
+  - text: '(You '
+    start_ms: 90930
+  - text: 'make '
+    start_ms: 91016
+  - text: 'me '
+    start_ms: 91165
+  - text: 'wanna) '
+    start_ms: 91238
+  - text: 'slip '
+    start_ms: 92405
+  - text: 'off '
+    start_ms: 92621
+  - text: 'a '
+    start_ms: 93116
+  - text: 'new '
+    start_ms: 93226
+  - text: dress
+    start_ms: 93859
+- text: Don't even try
+  start_ms: 96440
+  end_ms: 98341
+  words:
+  - text: 'Don''t '
+    start_ms: 96440
+  - text: 'even '
+    start_ms: 96968
+  - text: try
+    start_ms: 97861
+- text: I don't have to think
+  start_ms: 99660
+  end_ms: 102332
+  words:
+  - text: 'I '
+    start_ms: 99660
+  - text: 'don''t '
+    start_ms: 99849
+  - text: 'have '
+    start_ms: 100290
+  - text: 'to '
+    start_ms: 100637
+  - text: think
+    start_ms: 101068
+- text: With you, there's no pretending
+  start_ms: 103190
+  end_ms: 107004
+  words:
+  - text: 'With '
+    start_ms: 103190
+  - text: 'you, '
+    start_ms: 103450
+  - text: 'there''s '
+    start_ms: 103828
+  - text: 'no '
+    start_ms: 104321
+  - text: pretending
+    start_ms: 104522
+- text: You know me, you know me (ooh)
+  start_ms: 107980
+  end_ms: 115867
+  words:
+  - text: 'You '
+    start_ms: 107980
+  - text: 'know '
+    start_ms: 108052
+  - text: 'me, '
+    start_ms: 108367
+  - text: 'you '
+    start_ms: 111138
+  - text: 'know '
+    start_ms: 111610
+  - text: 'me '
+    start_ms: 113198
+  - text: (ooh)
+    start_ms: 115387
+- text: And I just might know you too, ooh
+  start_ms: 118200
+  end_ms: 128139
+  words:
+  - text: 'And '
+    start_ms: 118200
+  - text: 'I '
+    start_ms: 118379
+  - text: 'just '
+    start_ms: 119042
+  - text: 'might '
+    start_ms: 119851
+  - text: 'know '
+    start_ms: 120790
+  - text: 'you '
+    start_ms: 121495
+  - text: 'too, '
+    start_ms: 123009
+  - text: ooh
+    start_ms: 125207
+- text: Come to me slowly
+  start_ms: 131690
+  end_ms: 134466
+  words:
+  - text: 'Come '
+    start_ms: 131690
+  - text: 'to '
+    start_ms: 132908
+  - text: 'me '
+    start_ms: 133148
+  - text: slowly
+    start_ms: 133775
+plain: |-
+  Ooh-ooh, ooh
+
+  Come to me slowly
+  It's when you talk close enough
+  That I feel it on my skin
+  Breathe it in
+  Most of these days (most of these days) I don't get too intimate
+  Why would I let you in? (Why would I let you in?)
+  But I think again
+
+  I don't even try
+  I don't have to think
+  With you, there's no pretending
+  You know me, you know me (ooh)
+  And I just might know you too, ooh
+  Come to me ready
+
+  (You make me wanna) go dancing
+  (You make me wanna) try on feminine
+  (You make me wanna) go buy a new dress
+  (You make me wanna) slip off a new dress
+
+  Don't even try
+  I don't have to think
+  With you, there's no pretending
+  You know me, you know me (ooh)
+  And I just might know you too, ooh
+  Come to me slowly

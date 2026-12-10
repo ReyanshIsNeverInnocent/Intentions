@@ -218,6 +218,10 @@ button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible
 .lyrics-lines { display: flex; min-height: 100%; flex-direction: column; justify-content: flex-start; gap: 13px; padding: 26px 8px; }
 .lyrics-line { display: block; width: 100%; align-items: baseline; margin: 0; padding: 4px 8px 4px 0; border: 1px solid transparent; border-radius: 12px; background: transparent; color: var(--muted); font-family: var(--body); text-align: left; font-size: clamp(16px, 1.55vw, 20px); font-weight: 800; letter-spacing: -0.025em; line-height: 1.38; cursor: pointer; transition: color 300ms ease, opacity 300ms ease, transform 400ms cubic-bezier(0.2, 0.7, 0.2, 1), text-shadow 300ms ease, background 300ms ease, border-color 300ms ease; }
 .lyric-content { display: block; min-width: 0; }
+.lyric-word { transition: color 120ms linear, text-shadow 120ms linear; }
+.lyric-word.past { color: color-mix(in srgb, currentColor, transparent 20%); }
+.lyric-word.future { color: color-mix(in srgb, currentColor, transparent 42%); }
+.lyric-word.active { color: var(--accent); text-shadow: 0 0 14px color-mix(in srgb, var(--accent), transparent 35%); }
 .lyrics-line.past { opacity: 0.65; }
 .lyrics-line.future { opacity: 0.52; }
 .lyrics-line.future:not(.separator):hover { opacity: 0.78; background: rgba(255, 255, 255, 0.045); transform: translateX(3px); }

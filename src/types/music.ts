@@ -14,4 +14,10 @@ export interface Track {
 export interface LyricLine {
   time: number | null;
   text: string;
+  words?: LyricWord[];
+}
+
+export interface LyricWord {
+  time: number;
+  text: string;
 }

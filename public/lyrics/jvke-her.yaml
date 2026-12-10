@@ -1,0 +1,657 @@
+version: '1.0'
+metadata:
+  title: her (feat. ZVC)
+  artist: Jvke
+  album: her (feat. ZVC)
+  duration_ms: 144000
+  instrumental: false
+  language: en
+lines:
+- text: Ah
+  start_ms: 3000
+  end_ms: 3913
+  words:
+  - text: Ah
+    start_ms: 3000
+- text: (Hold me close) look me dead in my eyes
+  start_ms: 6560
+  end_ms: 9022
+  words:
+  - text: '(Hold '
+    start_ms: 6560
+  - text: 'me '
+    start_ms: 6932
+  - text: 'close) '
+    start_ms: 7071
+  - text: 'look '
+    start_ms: 8510
+  - text: 'me '
+    start_ms: 8580
+  - text: 'dead '
+    start_ms: 8650
+  - text: 'in '
+    start_ms: 8812
+  - text: 'my '
+    start_ms: 8882
+  - text: eyes
+    start_ms: 8975
+- text: (Dead in my) 'til the day that I die
+  start_ms: 10400
+  end_ms: 12583
+  words:
+  - text: '(Dead '
+    start_ms: 10400
+  - text: 'in '
+    start_ms: 11050
+  - text: 'my) '
+    start_ms: 11700
+  - text: '''til '
+    start_ms: 12118
+  - text: 'the '
+    start_ms: 12273
+  - text: 'day '
+    start_ms: 12304
+  - text: 'that '
+    start_ms: 12397
+  - text: 'I '
+    start_ms: 12513
+  - text: die
+    start_ms: 12559
+- text: (Dead inside) I just wanna feel alive
+  start_ms: 13390
+  end_ms: 15805
+  words:
+  - text: '(Dead '
+    start_ms: 13390
+  - text: 'inside) '
+    start_ms: 14319
+  - text: 'I '
+    start_ms: 15309
+  - text: 'just '
+    start_ms: 15341
+  - text: 'wanna '
+    start_ms: 15433
+  - text: 'feel '
+    start_ms: 15526
+  - text: alive
+    start_ms: 15759
+- text: (With you, I'm alive) with you, I'm alive
+  start_ms: 17160
+  end_ms: 19250
+  words:
+  - text: '(With '
+    start_ms: 17160
+  - text: 'you, '
+    start_ms: 17578
+  - text: 'I''m '
+    start_ms: 18089
+  - text: 'alive) '
+    start_ms: 18275
+  - text: 'with '
+    start_ms: 19064
+  - text: 'you, '
+    start_ms: 19095
+  - text: 'I''m '
+    start_ms: 19134
+  - text: alive
+    start_ms: 19203
+- text: Fell in love, but it left me lonely
+  start_ms: 20680
+  end_ms: 23270
+  words:
+  - text: 'Fell '
+    start_ms: 20680
+  - text: 'in '
+    start_ms: 20935
+  - text: 'love, '
+    start_ms: 21147
+  - text: 'but '
+    start_ms: 21826
+  - text: 'it '
+    start_ms: 22209
+  - text: 'left '
+    start_ms: 22464
+  - text: 'me '
+    start_ms: 22888
+  - text: lonely
+    start_ms: 23100
+- text: Tried to trust, but it burned me slowly
+  start_ms: 23270
+  end_ms: 26195
+  words:
+  - text: 'Tried '
+    start_ms: 23270
+  - text: 'to '
+    start_ms: 23827
+  - text: 'trust, '
+    start_ms: 24059
+  - text: 'but '
+    start_ms: 24685
+  - text: 'it '
+    start_ms: 24941
+  - text: 'burned '
+    start_ms: 25266
+  - text: 'me '
+    start_ms: 25824
+  - text: slowly
+    start_ms: 26055
+- text: I didn't know what I was looking for
+  start_ms: 27820
+  end_ms: 30189
+  words:
+  - text: 'I '
+    start_ms: 27820
+  - text: 'didn''t '
+    start_ms: 27960
+  - text: 'know '
+    start_ms: 28424
+  - text: 'what '
+    start_ms: 29028
+  - text: 'I '
+    start_ms: 29353
+  - text: 'was '
+    start_ms: 29446
+  - text: 'looking '
+    start_ms: 29678
+  - text: for
+    start_ms: 30189
+- text: '''Til I found her'
+  start_ms: 31220
+  end_ms: 37583
+  words:
+  - text: '''Til '
+    start_ms: 31220
+  - text: 'I '
+    start_ms: 32149
+  - text: 'found '
+    start_ms: 32381
+  - text: her
+    start_ms: 35400
+- text: I found her
+  start_ms: 38270
+  end_ms: 44261
+  words:
+  - text: 'I '
+    start_ms: 38270
+  - text: 'found '
+    start_ms: 38828
+  - text: her
+    start_ms: 42729
+- text: Without her
+  start_ms: 44860
+  end_ms: 46672
+  words:
+  - text: 'Without '
+    start_ms: 44860
+  - text: her
+    start_ms: 46532
+- text: I'm a mess (I'm a mess)
+  start_ms: 46940
+  end_ms: 47760
+  words:
+  - text: 'I''m '
+    start_ms: 46940
+  - text: 'a '
+    start_ms: 47092
+  - text: 'mess '
+    start_ms: 47396
+  - text: '(I''m '
+    start_ms: 47638
+  - text: 'a '
+    start_ms: 47729
+  - text: mess)
+    start_ms: 47749
+- text: There was nothing 'bout that love that made sense (sense)
+  start_ms: 47760
+  end_ms: 48596
+  words:
+  - text: 'There '
+    start_ms: 47760
+  - text: 'was '
+    start_ms: 47790
+  - text: 'nothing '
+    start_ms: 47876
+  - text: '''bout '
+    start_ms: 47992
+  - text: 'that '
+    start_ms: 48085
+  - text: 'love '
+    start_ms: 48247
+  - text: 'that '
+    start_ms: 48294
+  - text: 'made '
+    start_ms: 48340
+  - text: 'sense '
+    start_ms: 48387
+  - text: (sense)
+    start_ms: 48456
+- text: I was stressed
+  start_ms: 50110
+  end_ms: 50528
+  words:
+  - text: 'I '
+    start_ms: 50110
+  - text: 'was '
+    start_ms: 50249
+  - text: stressed
+    start_ms: 50458
+- text: '''Til I found her (oh, oh, oh)'
+  start_ms: 51160
+  end_ms: 56176
+  words:
+  - text: '''Til '
+    start_ms: 51160
+  - text: 'I '
+    start_ms: 51393
+  - text: 'found '
+    start_ms: 51486
+  - text: 'her '
+    start_ms: 52693
+  - text: '(oh, '
+    start_ms: 54179
+  - text: 'oh, '
+    start_ms: 55015
+  - text: oh)
+    start_ms: 55944
+- text: Love (oh-ah), love at first sight (oh-ah)
+  start_ms: 59980
+  end_ms: 61698
+  words:
+  - text: 'Love '
+    start_ms: 59980
+  - text: (oh-
+    start_ms: 60676
+  - text: 'ah), '
+    start_ms: 60769
+  - text: 'love '
+    start_ms: 61118
+  - text: 'at '
+    start_ms: 61280
+  - text: 'first '
+    start_ms: 61373
+  - text: 'sight '
+    start_ms: 61581
+  - text: (oh-
+    start_ms: 61651
+  - text: ah)
+    start_ms: 61698
+- text: Hospital lights (ah)
+  start_ms: 62460
+  end_ms: 63760
+  words:
+  - text: 'Hospital '
+    start_ms: 62460
+  - text: 'lights '
+    start_ms: 62924
+  - text: (ah)
+    start_ms: 63714
+- text: That was the day you changed my life
+  start_ms: 64250
+  end_ms: 66387
+  words:
+  - text: 'That '
+    start_ms: 64250
+  - text: 'was '
+    start_ms: 64459
+  - text: 'the '
+    start_ms: 64668
+  - text: 'day '
+    start_ms: 64901
+  - text: 'you '
+    start_ms: 65179
+  - text: 'changed '
+    start_ms: 65411
+  - text: 'my '
+    start_ms: 66015
+  - text: life
+    start_ms: 66387
+- text: Five little fingers wrapped around mine
+  start_ms: 67230
+  end_ms: 69645
+  words:
+  - text: 'Five '
+    start_ms: 67230
+  - text: 'little '
+    start_ms: 67508
+  - text: 'fingers '
+    start_ms: 67833
+  - text: 'wrapped '
+    start_ms: 68762
+  - text: 'around '
+    start_ms: 69227
+  - text: mine
+    start_ms: 69598
+- text: That's when I knew that I would
+  start_ms: 70640
+  end_ms: 72730
+  words:
+  - text: 'That''s '
+    start_ms: 70640
+  - text: 'when '
+    start_ms: 71058
+  - text: 'I '
+    start_ms: 71383
+  - text: 'knew '
+    start_ms: 71569
+  - text: 'that '
+    start_ms: 72126
+  - text: 'I '
+    start_ms: 72358
+  - text: would
+    start_ms: 72498
+- text: Love you to the day, to the day that I die
+  start_ms: 73100
+  end_ms: 75283
+  words:
+  - text: 'Love '
+    start_ms: 73100
+  - text: 'you '
+    start_ms: 73332
+  - text: 'to '
+    start_ms: 73518
+  - text: 'the '
+    start_ms: 73658
+  - text: 'day, '
+    start_ms: 73890
+  - text: 'to '
+    start_ms: 74308
+  - text: 'the '
+    start_ms: 74493
+  - text: 'day '
+    start_ms: 74679
+  - text: 'that '
+    start_ms: 74865
+  - text: 'I '
+    start_ms: 75190
+  - text: die
+    start_ms: 75283
+- text: Take care of you 'til you walk down that aisle
+  start_ms: 76280
+  end_ms: 78556
+  words:
+  - text: 'Take '
+    start_ms: 76280
+  - text: 'care '
+    start_ms: 76466
+  - text: 'of '
+    start_ms: 76698
+  - text: 'you '
+    start_ms: 76884
+  - text: '''til '
+    start_ms: 77116
+  - text: 'you '
+    start_ms: 77650
+  - text: 'walk '
+    start_ms: 77720
+  - text: 'down '
+    start_ms: 77859
+  - text: 'that '
+    start_ms: 78230
+  - text: aisle
+    start_ms: 78556
+- text: They'll see the beautiful woman you'll become
+  start_ms: 79840
+  end_ms: 82487
+  words:
+  - text: 'They''ll '
+    start_ms: 79840
+  - text: 'see '
+    start_ms: 80258
+  - text: 'the '
+    start_ms: 80444
+  - text: 'beautiful '
+    start_ms: 80676
+  - text: 'woman '
+    start_ms: 81581
+  - text: 'you''ll '
+    start_ms: 81744
+  - text: become
+    start_ms: 82162
+- text: But I'll see my little girl
+  start_ms: 82790
+  end_ms: 89292
+  words:
+  - text: 'But '
+    start_ms: 82790
+  - text: 'I''ll '
+    start_ms: 83138
+  - text: 'see '
+    start_ms: 83301
+  - text: 'my '
+    start_ms: 83672
+  - text: 'little '
+    start_ms: 84462
+  - text: girl
+    start_ms: 88270
+- text: Oh, I found her (oh, oh, oh)
+  start_ms: 90930
+  end_ms: 96363
+  words:
+  - text: 'Oh, '
+    start_ms: 90930
+  - text: 'I '
+    start_ms: 91301
+  - text: 'found '
+    start_ms: 91487
+  - text: 'her '
+    start_ms: 92648
+  - text: '(oh, '
+    start_ms: 93670
+  - text: 'oh, '
+    start_ms: 94784
+  - text: oh)
+    start_ms: 95760
+- text: Without her
+  start_ms: 97880
+  end_ms: 99923
+  words:
+  - text: 'Without '
+    start_ms: 97880
+  - text: her
+    start_ms: 99830
+- text: I'm a mess (I'm a mess)
+  start_ms: 100110
+  end_ms: 101271
+  words:
+  - text: 'I''m '
+    start_ms: 100110
+  - text: 'a '
+    start_ms: 100342
+  - text: 'mess '
+    start_ms: 100527
+  - text: '(I''m '
+    start_ms: 100853
+  - text: 'a '
+    start_ms: 101154
+  - text: mess)
+    start_ms: 101224
+- text: There was nothing 'bout that love that made sense (sense)
+  start_ms: 101660
+  end_ms: 102403
+  words:
+  - text: 'There '
+    start_ms: 101660
+  - text: 'was '
+    start_ms: 101729
+  - text: 'nothing '
+    start_ms: 101776
+  - text: '''bout '
+    start_ms: 101846
+  - text: 'that '
+    start_ms: 101883
+  - text: 'love '
+    start_ms: 101920
+  - text: 'that '
+    start_ms: 101954
+  - text: 'made '
+    start_ms: 101985
+  - text: 'sense '
+    start_ms: 102078
+  - text: (sense)
+    start_ms: 102379
+- text: I was stressed (stressed)
+  start_ms: 103950
+  end_ms: 104660
+  words:
+  - text: 'I '
+    start_ms: 103950
+  - text: 'was '
+    start_ms: 103983
+  - text: 'stressed '
+    start_ms: 104079
+  - text: (stressed)
+    start_ms: 104563
+- text: '''Til I found her (oh, oh)'
+  start_ms: 104660
+  end_ms: 108236
+  words:
+  - text: '''Til '
+    start_ms: 104660
+  - text: 'I '
+    start_ms: 104939
+  - text: 'found '
+    start_ms: 105078
+  - text: 'her '
+    start_ms: 106053
+  - text: '(oh, '
+    start_ms: 107493
+  - text: oh)
+    start_ms: 108189
+- text: Without her
+  start_ms: 111720
+  end_ms: 113439
+  words:
+  - text: 'Without '
+    start_ms: 111720
+  - text: her
+    start_ms: 113067
+- text: I'm a mess (I'm a mess)
+  start_ms: 113850
+  end_ms: 114530
+  words:
+  - text: 'I''m '
+    start_ms: 113850
+  - text: 'a '
+    start_ms: 113986
+  - text: 'mess '
+    start_ms: 114149
+  - text: '(I''m '
+    start_ms: 114340
+  - text: 'a '
+    start_ms: 114434
+  - text: mess)
+    start_ms: 114489
+- text: There was nothing 'bout that love that made sense
+  start_ms: 114530
+  end_ms: 115505
+  words:
+  - text: 'There '
+    start_ms: 114530
+  - text: 'was '
+    start_ms: 114576
+  - text: 'nothing '
+    start_ms: 114716
+  - text: '''bout '
+    start_ms: 114855
+  - text: 'that '
+    start_ms: 114948
+  - text: 'love '
+    start_ms: 115087
+  - text: 'that '
+    start_ms: 115273
+  - text: 'made '
+    start_ms: 115435
+  - text: sense
+    start_ms: 115505
+- text: I was stressed
+  start_ms: 116920
+  end_ms: 117338
+  words:
+  - text: 'I '
+    start_ms: 116920
+  - text: 'was '
+    start_ms: 117012
+  - text: stressed
+    start_ms: 117152
+- text: '''Til I found her (oh, oh)'
+  start_ms: 117740
+  end_ms: 121223
+  words:
+  - text: '''Til '
+    start_ms: 117740
+  - text: 'I '
+    start_ms: 118112
+  - text: 'found '
+    start_ms: 118251
+  - text: 'her '
+    start_ms: 118994
+  - text: '(oh, '
+    start_ms: 120202
+  - text: oh)
+    start_ms: 121177
+- text: '''Til I found her'
+  start_ms: 123900
+  end_ms: 130912
+  words:
+  - text: '''Til '
+    start_ms: 123900
+  - text: 'I '
+    start_ms: 124364
+  - text: 'found '
+    start_ms: 124596
+  - text: her
+    start_ms: 125664
+- text: Ooh-ooh-ooh
+  start_ms: 131700
+  end_ms: 135090
+  words:
+  - text: Ooh-
+    start_ms: 131700
+  - text: ooh-
+    start_ms: 132257
+  - text: ooh
+    start_ms: 133604
+plain: |-
+  Ah
+
+  (Hold me close) look me dead in my eyes
+  (Dead in my) 'til the day that I die
+  (Dead inside) I just wanna feel alive
+  (With you, I'm alive) with you, I'm alive
+  Fell in love, but it left me lonely
+  Tried to trust, but it burned me slowly
+  I didn't know what I was looking for
+
+  'Til I found her
+  I found her
+  Without her
+  I'm a mess (I'm a mess)
+  There was nothing 'bout that love that made sense (sense)
+  I was stressed
+  'Til I found her (oh, oh, oh)
+
+  Love (oh-ah), love at first sight (oh-ah)
+  Hospital lights (ah)
+  That was the day you changed my life
+  Five little fingers wrapped around mine
+  That's when I knew that I would
+  Love you to the day, to the day that I die
+  Take care of you 'til you walk down that aisle
+  They'll see the beautiful woman you'll become
+  But I'll see my little girl
+
+  Oh, I found her (oh, oh, oh)
+  Without her
+  I'm a mess (I'm a mess)
+  There was nothing 'bout that love that made sense (sense)
+  I was stressed (stressed)
+  'Til I found her (oh, oh)
+
+  Without her
+  I'm a mess (I'm a mess)
+  There was nothing 'bout that love that made sense
+  I was stressed
+  'Til I found her (oh, oh)
+
+  'Til I found her
+  Ooh-ooh-ooh

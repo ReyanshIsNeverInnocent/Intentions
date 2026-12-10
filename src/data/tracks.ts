@@ -262,7 +262,7 @@ export const tracks: Track[] = [
     year: 2018,
     audio: mediaUrl("audio/clairo-flaming-hot-cheetos.mp3"),
     cover: mediaUrl("covers/clairo-flaming-hot-cheetos.jpg"),
-    lyricsFile: mediaUrl("lyrics/clairo-flaming-hot-cheetos.lrc"),
+    lyricsFile: mediaUrl("lyrics/clairo-flaming-hot-cheetos.yaml"),
     duration: 122,
     color: "#758c58"
   },
@@ -274,7 +274,7 @@ export const tracks: Track[] = [
     year: 2024,
     audio: mediaUrl("audio/clairo-juna.mp3"),
     cover: mediaUrl("covers/clairo-juna.jpg"),
-    lyricsFile: mediaUrl("lyrics/clairo-juna.lrc"),
+    lyricsFile: mediaUrl("lyrics/clairo-juna.yaml"),
     duration: 195,
     color: "#806553"
   },
@@ -286,6 +286,7 @@ export const tracks: Track[] = [
     year: 2025,
     audio: mediaUrl("audio/jvke-her.mp3"),
     cover: mediaUrl("covers/jvke-her.jpg"),
+    lyricsFile: mediaUrl("lyrics/jvke-her.yaml"),
     duration: 144,
     color: "#56694a"
   }
