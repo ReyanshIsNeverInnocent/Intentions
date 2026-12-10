@@ -1,0 +1,8 @@
+{
+  "crons": [
+    {
+      "path": "/api/cron/supabase",
+      "schedule": "17 12 * * *"
+    }
+  ]
+}
