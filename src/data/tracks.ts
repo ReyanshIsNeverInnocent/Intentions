@@ -253,5 +253,40 @@ export const tracks: Track[] = [
     lyricsFile: mediaUrl("lyrics/what-you-need.lrc"),
     duration: 206,
     color: "#9a8f7e"
+  },
+  {
+    id: "clairo-flaming-hot-cheetos",
+    title: "Flaming Hot Cheetos",
+    artist: "Clairo",
+    album: "diary 001 - EP",
+    year: 2018,
+    audio: mediaUrl("audio/clairo-flaming-hot-cheetos.mp3"),
+    cover: mediaUrl("covers/clairo-flaming-hot-cheetos.jpg"),
+    lyricsFile: mediaUrl("lyrics/clairo-flaming-hot-cheetos.lrc"),
+    duration: 122,
+    color: "#758c58"
+  },
+  {
+    id: "clairo-juna",
+    title: "Juna",
+    artist: "Clairo",
+    album: "Charm",
+    year: 2024,
+    audio: mediaUrl("audio/clairo-juna.mp3"),
+    cover: mediaUrl("covers/clairo-juna.jpg"),
+    lyricsFile: mediaUrl("lyrics/clairo-juna.lrc"),
+    duration: 195,
+    color: "#806553"
+  },
+  {
+    id: "jvke-her",
+    title: "her (feat. ZVC)",
+    artist: "JVKE, ZVC",
+    album: "her (feat. ZVC)",
+    year: 2025,
+    audio: mediaUrl("audio/jvke-her.mp3"),
+    cover: mediaUrl("covers/jvke-her.jpg"),
+    duration: 144,
+    color: "#56694a"
   }
 ];
