@@ -171,13 +171,17 @@ type LyricsTextProps = {
   duration: number;
   loading: boolean;
   error: string;
+  isPlaying: boolean;
+  audioElement: HTMLAudioElement | null;
   compact?: boolean;
   onSeek?: (time: number) => void;
 };
 
-function LyricsText({ lines, currentTime, duration, loading, error, compact = false, onSeek }: LyricsTextProps) {
+function LyricsText({ lines, currentTime, duration, loading, error, isPlaying, audioElement, compact = false, onSeek }: LyricsTextProps) {
   const activeLineRef = useRef<HTMLButtonElement>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
+  const [wordTime, setWordTime] = useState(currentTime);
+  const hasWordTiming = lines.some((line) => line.words?.length);
   let activeIndex = -1;
   lines.forEach((line, index) => {
     if (line.time !== null && line.time <= currentTime) activeIndex = index;
@@ -193,6 +197,23 @@ function LyricsText({ lines, currentTime, duration, loading, error, compact = fa
     const top = container.scrollTop + lineRect.top - containerRect.top - container.clientHeight / 2 + lineRect.height / 2;
     container.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
   }, [activeIndex, compact, lines.length]);
+
+  useEffect(() => {
+    if (!hasWordTiming) return;
+    if (!isPlaying || !audioElement) {
+      setWordTime(currentTime);
+      return;
+    }
+
+    let frame = 0;
+    const updateWordTime = () => {
+      setWordTime(audioElement.currentTime);
+      frame = window.requestAnimationFrame(updateWordTime);
+    };
+
+    frame = window.requestAnimationFrame(updateWordTime);
+    return () => window.cancelAnimationFrame(frame);
+  }, [audioElement, currentTime, hasWordTiming, isPlaying]);
 
   if (loading) return <p className="lyrics-empty">Getting the words...</p>;
   if (error) return <p className="lyrics-empty">{error}</p>;
@@ -211,7 +232,7 @@ function LyricsText({ lines, currentTime, duration, loading, error, compact = fa
           const lineState = isActive ? " active" : lineIndex < activeIndex && !isSeparator ? " past" : " future";
           let activeWordIndex = -1;
           line.words?.forEach((word, wordIndex) => {
-            if (word.time <= currentTime) activeWordIndex = wordIndex;
+            if (word.time <= wordTime) activeWordIndex = wordIndex;
           });
           return (
             <button
@@ -768,6 +789,8 @@ export default function HomePage() {
                 duration={duration}
                 loading={lyricsLoading}
                 error={lyricsError}
+                isPlaying={isPlaying}
+                audioElement={audioRefs.current[activeDeckRef.current]}
                 compact
                 onSeek={seek}
               />
@@ -799,6 +822,8 @@ export default function HomePage() {
               duration={duration}
               loading={lyricsLoading}
               error={lyricsError}
+              isPlaying={isPlaying}
+              audioElement={audioRefs.current[activeDeckRef.current]}
               onSeek={seek}
             />
             <div className="lyrics-panel-footer">
