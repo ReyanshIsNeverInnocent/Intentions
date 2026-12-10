@@ -115,20 +115,35 @@ function parseYamlLyrics(content: string): LyricLine[] {
       typeof value.text !== "string" ||
       typeof value.start_ms !== "number" ||
       !Number.isFinite(value.start_ms) ||
-      typeof value.end_ms !== "number" ||
-      !Number.isFinite(value.end_ms) ||
-      value.start_ms < 0 ||
-      value.end_ms < value.start_ms ||
-      !Array.isArray(value.words) ||
-      value.words.length === 0
+      value.start_ms < 0
     ) {
       throw new Error("Invalid YAML lyric line.");
     }
 
     const startMs = value.start_ms;
-    const endMs = value.end_ms;
+    const endMs = typeof value.end_ms === "number" && Number.isFinite(value.end_ms)
+      ? value.end_ms
+      : undefined;
+    if (value.end_ms !== undefined && (endMs === undefined || endMs < startMs)) {
+      throw new Error("Invalid YAML lyric line end time.");
+    }
+
+    const rawWords = value.words;
+    if (!Array.isArray(rawWords)) {
+      if (rawWords !== undefined) throw new Error("Invalid YAML lyric words.");
+      const isEmptyLine = value.text.length === 0;
+      return {
+        text: isEmptyLine ? EMPTY_LYRIC_LINE : value.text,
+        time: isEmptyLine ? null : startMs / 1000,
+        ...(endMs !== undefined ? { endTime: endMs / 1000 } : {})
+      };
+    }
+    if (!rawWords.length || endMs === undefined) {
+      throw new Error("Word-synced YAML lines require words and an end time.");
+    }
+
     let previousWordTime = startMs;
-    const words = value.words.map((word): LyricWord => {
+    const parsedWords = rawWords.map((word) => {
       if (
         !isRecord(word) ||
         typeof word.text !== "string" ||
@@ -141,19 +156,32 @@ function parseYamlLyrics(content: string): LyricLine[] {
       }
 
       previousWordTime = word.start_ms;
-      return { text: word.text, time: word.start_ms / 1000 };
+      return { text: word.text, startMs: word.start_ms };
     });
 
-    if (words.map((word) => word.text).join("") !== value.text) {
+    if (parsedWords.map((word) => word.text).join("") !== value.text) {
       throw new Error("YAML lyric words must match their line text.");
     }
+
+    const words: LyricWord[] = parsedWords.map((word, index) => ({
+      text: word.text,
+      time: word.startMs / 1000,
+      endTime: (parsedWords[index + 1]?.startMs ?? endMs) / 1000
+    }));
 
     return {
       text: value.text,
       time: startMs / 1000,
+      endTime: endMs / 1000,
       words
     };
   });
+}
+
+function getWordProgress(word: LyricWord, currentTime: number): number {
+  const duration = word.endTime - word.time;
+  if (duration <= 0) return currentTime < word.time ? 0 : 1;
+  return Math.min(1, Math.max(0, (currentTime - word.time) / duration));
 }
 
 function formatTime(seconds: number): string {
@@ -182,9 +210,10 @@ function LyricsText({ lines, currentTime, duration, loading, error, isPlaying, a
   const scrollRef = useRef<HTMLDivElement>(null);
   const [wordTime, setWordTime] = useState(currentTime);
   const hasWordTiming = lines.some((line) => line.words?.length);
+  const playbackTime = hasWordTiming ? wordTime : currentTime;
   let activeIndex = -1;
   lines.forEach((line, index) => {
-    if (line.time !== null && line.time <= currentTime) activeIndex = index;
+    if (line.time !== null && line.time <= playbackTime) activeIndex = index;
   });
 
   useEffect(() => {
@@ -227,13 +256,11 @@ function LyricsText({ lines, currentTime, duration, loading, error, isPlaying, a
       <div className="lyrics-lines">
         {visibleLines.map((line, index) => {
           const lineIndex = start + index;
-          const isActive = lineIndex === activeIndex;
+          const lineEnded = line.endTime !== undefined && playbackTime >= line.endTime;
+          const isActive = lineIndex === activeIndex && !lineEnded;
+          const isPast = lineIndex < activeIndex || (lineIndex === activeIndex && lineEnded);
           const isSeparator = line.text === EMPTY_LYRIC_LINE;
-          const lineState = isActive ? " active" : lineIndex < activeIndex && !isSeparator ? " past" : " future";
-          let activeWordIndex = -1;
-          line.words?.forEach((word, wordIndex) => {
-            if (word.time <= wordTime) activeWordIndex = wordIndex;
-          });
+          const lineState = isActive ? " active" : isPast && !isSeparator ? " past" : " future";
           return (
             <button
               type="button"
@@ -249,14 +276,22 @@ function LyricsText({ lines, currentTime, duration, loading, error, isPlaying, a
             >
               <span className="lyric-content">
                 {line.words
-                  ? line.words.map((word, wordIndex) => (
-                    <span
-                      className={`lyric-word${wordIndex === activeWordIndex ? " active" : wordIndex < activeWordIndex ? " past" : " future"}`}
-                      key={`${word.time}-${wordIndex}`}
-                    >
-                      {word.text}
-                    </span>
-                  ))
+                  ? line.words.map((word, wordIndex) => {
+                    const wordState = playbackTime < word.time
+                      ? " future"
+                      : playbackTime >= word.endTime
+                        ? " sung"
+                        : " active";
+                    return (
+                      <span
+                        className={`lyric-word${wordState}`}
+                        key={`${word.time}-${wordIndex}`}
+                        style={{ "--word-progress": `${getWordProgress(word, playbackTime) * 100}%` } as React.CSSProperties}
+                      >
+                        {word.text}
+                      </span>
+                    );
+                  })
                   : line.text}
               </span>
             </button>

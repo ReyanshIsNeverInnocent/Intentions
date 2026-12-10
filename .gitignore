@@ -23,6 +23,7 @@ pnpm-debug.log*
 # Local media copies
 /public/audio/*.mp3
 /public/lyrics/*.lrc
+/public/lyrics/*.yaml
 /public/covers/*.jpg
 /public/covers/*.png
 

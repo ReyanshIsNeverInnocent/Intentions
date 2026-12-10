@@ -12,7 +12,7 @@ export const tracks: Track[] = [
     year: 2021,
     audio: mediaUrl("audio/amoeba.mp3"),
     cover: mediaUrl("covers/amoeba.jpg"),
-    lyricsFile: mediaUrl("lyrics/amoeba.lrc"),
+    lyricsFile: mediaUrl("lyrics/clairo-amoeba.yaml"),
     duration: 228,
     color: "#91a965"
   },
@@ -24,7 +24,7 @@ export const tracks: Track[] = [
     year: 1976,
     audio: mediaUrl("audio/hotel-california.mp3"),
     cover: mediaUrl("covers/hotel-california.jpg"),
-    lyricsFile: mediaUrl("lyrics/hotel-california.lrc"),
+    lyricsFile: mediaUrl("lyrics/hotel-california.yaml"),
     duration: 391,
     color: "#d0a44c"
   },
@@ -36,7 +36,7 @@ export const tracks: Track[] = [
     year: 2012,
     audio: mediaUrl("audio/national-anthem.mp3"),
     cover: mediaUrl("covers/national-anthem.jpg"),
-    lyricsFile: mediaUrl("lyrics/national-anthem.lrc"),
+    lyricsFile: mediaUrl("lyrics/national-anthem.yaml"),
     duration: 230,
     color: "#99b75a"
   },
@@ -48,7 +48,7 @@ export const tracks: Track[] = [
     year: 2017,
     audio: mediaUrl("audio/white-mustang.mp3"),
     cover: mediaUrl("covers/white-mustang.jpg"),
-    lyricsFile: mediaUrl("lyrics/white-mustang.lrc"),
+    lyricsFile: mediaUrl("lyrics/white-mustang.yaml"),
     duration: 164,
     color: "#b38b55"
   },
@@ -155,7 +155,7 @@ export const tracks: Track[] = [
     year: 2026,
     audio: mediaUrl("audio/adela-nicole-kidman.mp3"),
     cover: mediaUrl("covers/adela-nicole-kidman.jpg"),
-    lyricsFile: mediaUrl("lyrics/adela-nicole-kidman.lrc"),
+    lyricsFile: mediaUrl("lyrics/adela-nicole-kidman.yaml"),
     duration: 181,
     color: "#ca795e"
   },
@@ -167,7 +167,7 @@ export const tracks: Track[] = [
     year: 2013,
     audio: mediaUrl("audio/beyonce-drunk-in-love-feat-jay-z.mp3"),
     cover: mediaUrl("covers/beyonce-drunk-in-love-feat-jay-z.jpg"),
-    lyricsFile: mediaUrl("lyrics/beyonce-drunk-in-love-feat-jay-z.lrc"),
+    lyricsFile: mediaUrl("lyrics/beyonce-drunk-in-love-feat-jay-z.yaml"),
     duration: 324,
     color: "#80749a"
   },
@@ -179,7 +179,7 @@ export const tracks: Track[] = [
     year: 1971,
     audio: mediaUrl("audio/american-pie.mp3"),
     cover: mediaUrl("covers/american-pie.jpg"),
-    lyricsFile: mediaUrl("lyrics/american-pie.lrc"),
+    lyricsFile: mediaUrl("lyrics/american-pie.yaml"),
     duration: 513,
     color: "#a5825d"
   },
@@ -191,7 +191,7 @@ export const tracks: Track[] = [
     year: 2017,
     audio: mediaUrl("audio/lust-for-life.mp3"),
     cover: mediaUrl("covers/lust-for-life.jpg"),
-    lyricsFile: mediaUrl("lyrics/lust-for-life.lrc"),
+    lyricsFile: mediaUrl("lyrics/lust-for-life.yaml"),
     duration: 264,
     color: "#8eaa9b"
   },
@@ -226,7 +226,7 @@ export const tracks: Track[] = [
     year: 2014,
     audio: mediaUrl("audio/drunk-in-love-remix.mp3"),
     cover: mediaUrl("covers/drunk-in-love-remix.png"),
-    lyricsFile: mediaUrl("lyrics/drunk-in-love-remix.lrc"),
+    lyricsFile: mediaUrl("lyrics/drunk-in-love-weeknd.yaml"),
     duration: 208,
     color: "#617b84"
   },
@@ -238,7 +238,7 @@ export const tracks: Track[] = [
     year: 2016,
     audio: mediaUrl("audio/six-feet-under.mp3"),
     cover: mediaUrl("covers/six-feet-under.jpg"),
-    lyricsFile: mediaUrl("lyrics/six-feet-under.lrc"),
+    lyricsFile: mediaUrl("lyrics/six-feet-under.yaml"),
     duration: 238,
     color: "#aa4d5b"
   },
@@ -250,7 +250,7 @@ export const tracks: Track[] = [
     year: 2011,
     audio: mediaUrl("audio/what-you-need.mp3"),
     cover: mediaUrl("covers/what-you-need.jpg"),
-    lyricsFile: mediaUrl("lyrics/what-you-need.lrc"),
+    lyricsFile: mediaUrl("lyrics/what-you-need.yaml"),
     duration: 206,
     color: "#9a8f7e"
   },

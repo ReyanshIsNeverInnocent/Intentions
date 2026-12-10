@@ -75,7 +75,12 @@ async function main() {
     throw new Error("Set SUPABASE_URL and an sb_secret_ SUPABASE_SECRET_KEY in .env.local.");
   }
 
-  const requestedPaths = process.argv.slice(2);
+  const args = process.argv.slice(2);
+  const lyricsOnly = args[0] === "--lyrics";
+  if (lyricsOnly && args.length > 1) {
+    throw new Error("--lyrics cannot be combined with individual media paths.");
+  }
+  const requestedPaths = lyricsOnly ? [] : args;
   const files = requestedPaths.length
     ? requestedPaths.map((requestedPath) => {
         const relativePath = requestedPath.replace(/[\\/]+/g, path.sep);
@@ -87,7 +92,9 @@ async function main() {
         return { absolutePath, relativePath };
       })
     : (await Promise.all(
-        mediaFolders.map((folder) => collectFiles(path.join(mediaRoot, folder), folder))
+        (lyricsOnly ? ["lyrics"] : mediaFolders).map((folder) =>
+          collectFiles(path.join(mediaRoot, folder), folder)
+        )
       )).flat();
 
   if (!files.length) throw new Error(`No media files found in ${mediaRoot}.`);

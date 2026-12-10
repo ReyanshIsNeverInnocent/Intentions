@@ -7,7 +7,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "tsc --noEmit",
-    "upload:media": "node scripts/upload-media.mjs"
+    "upload:media": "node scripts/upload-media.mjs",
+    "upload:lyrics": "node scripts/upload-media.mjs --lyrics"
   },
   "dependencies": {
     "lucide-react": "^0.468.0",
