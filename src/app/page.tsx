@@ -18,6 +18,7 @@ import {
 } from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { parse as parseYaml } from "yaml";
+import AlbumLiquidBackground from "@/components/AlbumLiquidBackground";
 import {
   EMPTY_LYRIC_LINE,
   PLAYER_BRAND_TAGLINE,
@@ -848,8 +849,7 @@ export default function HomePage() {
         aria-hidden="true"
       >
         <div className="album-cover-layer" style={{ backgroundImage: `url("${currentTrack.cover}")` }} />
-        <div className="album-color-flow" />
-        <div className="album-color-flow alternate" />
+        <AlbumLiquidBackground cover={currentTrack.cover} />
         <div className="album-shade" />
       </div>
       {([0, 1] as const).map((deck) => (

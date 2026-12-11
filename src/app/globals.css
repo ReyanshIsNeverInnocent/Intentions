@@ -68,30 +68,27 @@ button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible
   will-change: transform;
   transition: background-image 500ms ease;
 }
-.album-color-flow {
+.album-ambience.has-liquid-background .album-cover-layer {
+  opacity: 0;
+}
+.album-liquid-canvas {
   position: absolute;
   z-index: 1;
-  inset: -22%;
+  inset: 0;
+  width: 100%;
+  height: 100%;
   pointer-events: none;
-  will-change: transform;
-  background:
-    radial-gradient(ellipse at 22% 36%, color-mix(in srgb, var(--accent), #f5a078 42%), transparent 54%),
-    radial-gradient(ellipse at 76% 57%, color-mix(in srgb, var(--accent), #b474a2 60%), transparent 50%),
-    radial-gradient(ellipse at 49% 84%, rgba(232, 150, 91, 0.58), transparent 43%);
-  opacity: 0.58;
-  animation: color-current-flow 27s linear infinite;
+  opacity: 0;
+  filter: saturate(1.2) brightness(0.68);
+  transition: opacity 1200ms ease;
+  will-change: opacity;
 }
-.album-color-flow.alternate {
-  z-index: 2;
-  background:
-    radial-gradient(ellipse at 76% 20%, color-mix(in srgb, var(--accent), #bf8960 55%), transparent 48%),
-    radial-gradient(ellipse at 28% 78%, color-mix(in srgb, var(--accent), #7287bf 63%), transparent 52%);
-  opacity: 0.47;
-  animation: color-current-flow-alt 37s linear infinite;
+.album-liquid-canvas.is-ready {
+  opacity: 1;
 }
 .album-shade {
   position: absolute;
-  z-index: 3;
+  z-index: 2;
   inset: 0;
   background: radial-gradient(ellipse at 50% 43%, rgba(13, 14, 21, 0.02) 8%, rgba(13, 14, 21, 0.38) 100%);
   pointer-events: none;
@@ -103,19 +100,9 @@ button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible
   75% { transform: scale(1.2) translate3d(-1.4%, 1.6%, 0) rotate(-0.8deg); }
   100% { transform: scale(1.12) translate3d(-1.5%, -1%, 0) rotate(-0.7deg); }
 }
-@keyframes color-current-flow {
-  0% { transform: translate3d(-4%, -2%, 0) rotate(0deg) scale(1.06); }
-  25% { transform: translate3d(3%, -4%, 0) rotate(90deg) scale(1.14); }
-  50% { transform: translate3d(4%, 3%, 0) rotate(180deg) scale(1.08); }
-  75% { transform: translate3d(-3%, 4%, 0) rotate(270deg) scale(1.16); }
-  100% { transform: translate3d(-4%, -2%, 0) rotate(360deg) scale(1.06); }
-}
-@keyframes color-current-flow-alt {
-  0% { transform: translate3d(3%, 4%, 0) rotate(360deg) scale(1.12); }
-  25% { transform: translate3d(-4%, 2%, 0) rotate(270deg) scale(1.06); }
-  50% { transform: translate3d(-2%, -4%, 0) rotate(180deg) scale(1.15); }
-  75% { transform: translate3d(4%, -1%, 0) rotate(90deg) scale(1.08); }
-  100% { transform: translate3d(3%, 4%, 0) rotate(0deg) scale(1.12); }
+@media (prefers-reduced-motion: reduce) {
+  .album-cover-layer { animation: none; }
+  .album-liquid-canvas { transition: none; }
 }
 
 .site-header, .app-content, .site-footer { position: relative; z-index: 1; width: min(1190px, calc(100% - 64px)); margin-right: auto; margin-left: auto; }
