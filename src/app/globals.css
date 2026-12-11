@@ -64,7 +64,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible
   filter: blur(12px) saturate(1.3);
   opacity: 0.88;
   transform: scale(1.12);
-  animation: cover-current 46s linear infinite;
+  animation: cover-current 24s ease-in-out infinite;
   will-change: transform;
   transition: background-image 500ms ease;
 }
@@ -79,30 +79,36 @@ button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible
   height: 100%;
   pointer-events: none;
   opacity: 0;
-  filter: saturate(1.2) brightness(0.68);
+  filter: saturate(1.55) brightness(0.86);
   transition: opacity 1200ms ease;
   will-change: opacity;
 }
 .album-liquid-canvas.is-ready {
   opacity: 1;
+  animation: liquid-canvas-drift 18s ease-in-out infinite;
 }
 .album-shade {
   position: absolute;
   z-index: 2;
   inset: 0;
-  background: radial-gradient(ellipse at 50% 43%, rgba(13, 14, 21, 0.02) 8%, rgba(13, 14, 21, 0.38) 100%);
+  background: radial-gradient(ellipse at 50% 43%, rgba(13, 14, 21, 0.01) 8%, rgba(13, 14, 21, 0.24) 100%);
   pointer-events: none;
 }
+@keyframes liquid-canvas-drift {
+  0%, 100% { transform: scale(1.1) translate3d(-1.6%, -1.2%, 0) rotate(-0.4deg); }
+  28% { transform: scale(1.19) translate3d(1.8%, -1.4%, 0) rotate(0.6deg); }
+  66% { transform: scale(1.13) translate3d(1.4%, 1.6%, 0) rotate(-0.5deg); }
+}
 @keyframes cover-current {
-  0% { transform: scale(1.12) translate3d(-1.5%, -1%, 0) rotate(-0.7deg); }
-  25% { transform: scale(1.18) translate3d(1.2%, -1.2%, 0) rotate(0.7deg); }
-  50% { transform: scale(1.14) translate3d(1.6%, 1.2%, 0) rotate(0.9deg); }
-  75% { transform: scale(1.2) translate3d(-1.4%, 1.6%, 0) rotate(-0.8deg); }
-  100% { transform: scale(1.12) translate3d(-1.5%, -1%, 0) rotate(-0.7deg); }
+  0% { transform: scale(1.16) translate3d(-4%, -3%, 0) rotate(-1.5deg); }
+  25% { transform: scale(1.23) translate3d(3%, -4%, 0) rotate(1.4deg); }
+  50% { transform: scale(1.18) translate3d(4%, 3.5%, 0) rotate(1.8deg); }
+  75% { transform: scale(1.26) translate3d(-4%, 4%, 0) rotate(-1.4deg); }
+  100% { transform: scale(1.16) translate3d(-4%, -3%, 0) rotate(-1.5deg); }
 }
 @media (prefers-reduced-motion: reduce) {
   .album-cover-layer { animation: none; }
-  .album-liquid-canvas { transition: none; }
+  .album-liquid-canvas { transition: none; animation: none; }
 }
 
 .site-header, .app-content, .site-footer { position: relative; z-index: 1; width: min(1190px, calc(100% - 64px)); margin-right: auto; margin-left: auto; }

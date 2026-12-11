@@ -6,16 +6,25 @@ import { useEffect, useRef } from "react";
 type AlbumLiquidBackgroundProps = {
   cover: string;
   analyser: AnalyserNode | null;
+  reactToMusic: boolean;
 };
 
-export default function AlbumLiquidBackground({ cover, analyser }: AlbumLiquidBackgroundProps) {
+const BASE_MOTION = {
+  animationSpeed: 2.8,
+  warpIntensity: 1,
+  scale: 1.2
+};
+
+export default function AlbumLiquidBackground({ cover, analyser, reactToMusic }: AlbumLiquidBackgroundProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const reloadCoverRef = useRef<(() => void) | null>(null);
-  const startEnergyMotionRef = useRef<(() => void) | null>(null);
+  const syncMotionModeRef = useRef<(() => void) | null>(null);
   const coverRef = useRef(cover);
   const analyserRef = useRef(analyser);
+  const reactToMusicRef = useRef(reactToMusic);
   coverRef.current = cover;
   analyserRef.current = analyser;
+  reactToMusicRef.current = reactToMusic;
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -64,7 +73,7 @@ export default function AlbumLiquidBackground({ cover, analyser }: AlbumLiquidBa
         started = false;
         renderer.renderFrame();
       } else {
-        renderer.setOptions({ animationSpeed: 0.9, transitionDuration: 1000 });
+        renderer.setOptions({ ...BASE_MOTION, transitionDuration: 1000 });
         renderer.start();
         started = true;
         startEnergyMotion();
@@ -94,17 +103,17 @@ export default function AlbumLiquidBackground({ cover, analyser }: AlbumLiquidBa
           const amplitude = (sample - 128) / 128;
           energySquares += amplitude * amplitude;
         });
-        const energy = Math.min(1, Math.sqrt(energySquares / waveform.length) * 4.5);
-        const response = energy > smoothedEnergy ? 0.32 : 0.12;
+        const energy = Math.min(1, Math.sqrt(energySquares / waveform.length) * 6);
+        const response = energy > smoothedEnergy ? 0.42 : 0.18;
         smoothedEnergy += (energy - smoothedEnergy) * response;
         currentRenderer.setOptions({
-          animationSpeed: 0.8 + smoothedEnergy * 2.2,
-          warpIntensity: 0.78 + smoothedEnergy * 0.22,
-          scale: 1.02 + smoothedEnergy * 0.12
+          animationSpeed: 2.5 + smoothedEnergy * 7,
+          warpIntensity: 0.94 + smoothedEnergy * 0.06,
+          scale: 1.16 + smoothedEnergy * 0.38
         });
         lastEnergyUpdate = timestamp;
       }
-      if (!currentAnalyser) {
+      if (!currentAnalyser || !reactToMusicRef.current) {
         energyFrame = 0;
         return;
       }
@@ -112,12 +121,31 @@ export default function AlbumLiquidBackground({ cover, analyser }: AlbumLiquidBa
     };
 
     const startEnergyMotion = () => {
-      if (!motionPreference.matches && renderer && started && analyserRef.current && !energyFrame) {
+      if (
+        !motionPreference.matches &&
+        reactToMusicRef.current &&
+        renderer &&
+        started &&
+        analyserRef.current &&
+        !energyFrame
+      ) {
         energyFrame = window.requestAnimationFrame(updateEnergyMotion);
       }
     };
 
-    startEnergyMotionRef.current = startEnergyMotion;
+    const syncMotionMode = () => {
+      if (!renderer || motionPreference.matches) return;
+      window.cancelAnimationFrame(energyFrame);
+      energyFrame = 0;
+      smoothedEnergy = 0;
+      renderer.setOptions({
+        ...BASE_MOTION,
+        transitionDuration: 1000
+      });
+      startEnergyMotion();
+    };
+
+    syncMotionModeRef.current = syncMotionMode;
 
     const loadLatestCover = async () => {
       while (!disposed && renderer) {
@@ -159,14 +187,14 @@ export default function AlbumLiquidBackground({ cover, analyser }: AlbumLiquidBa
       .then(({ default: KawarpRenderer }) => {
         if (disposed) return;
         renderer = new KawarpRenderer(canvas, {
-          warpIntensity: 0.86,
+          warpIntensity: BASE_MOTION.warpIntensity,
           blurPasses: 8,
-          animationSpeed: motionPreference.matches ? 0 : 0.9,
+          animationSpeed: motionPreference.matches ? 0 : BASE_MOTION.animationSpeed,
           transitionDuration: motionPreference.matches ? 0 : 1000,
           saturation: 1.5,
           dithering: 0.008,
           tintIntensity: 0,
-          scale: 1.02
+          scale: BASE_MOTION.scale
         });
         resizeObserver.observe(canvas);
         resizeCanvas();
@@ -186,7 +214,7 @@ export default function AlbumLiquidBackground({ cover, analyser }: AlbumLiquidBa
       resizeObserver.disconnect();
       window.cancelAnimationFrame(energyFrame);
       reloadCoverRef.current = null;
-      startEnergyMotionRef.current = null;
+      syncMotionModeRef.current = null;
       renderer?.stop();
       renderer?.dispose();
       showCoverFallback();
@@ -198,8 +226,8 @@ export default function AlbumLiquidBackground({ cover, analyser }: AlbumLiquidBa
   }, [cover]);
 
   useEffect(() => {
-    startEnergyMotionRef.current?.();
-  }, [analyser]);
+    syncMotionModeRef.current?.();
+  }, [analyser, reactToMusic]);
 
   return <canvas ref={canvasRef} className="album-liquid-canvas" aria-hidden="true" />;
 }

@@ -39,12 +39,14 @@ type PlayerSettings = {
   saveLikedSongs: boolean;
   crossfadeSeconds: CrossfadeSeconds;
   musicFilter: MusicFilter;
+  reactBackgroundToMusic: boolean;
 };
 
 const DEFAULT_SETTINGS: PlayerSettings = {
   saveLikedSongs: true,
   crossfadeSeconds: 4,
-  musicFilter: "original"
+  musicFilter: "original",
+  reactBackgroundToMusic: true
 };
 
 type AudioGraph = {
@@ -82,7 +84,10 @@ function normalizeSettings(value: unknown): PlayerSettings {
   return {
     saveLikedSongs: typeof saved.saveLikedSongs === "boolean" ? saved.saveLikedSongs : DEFAULT_SETTINGS.saveLikedSongs,
     crossfadeSeconds: crossfadeSeconds ?? DEFAULT_SETTINGS.crossfadeSeconds,
-    musicFilter: isMusicFilter(saved.musicFilter) ? saved.musicFilter : DEFAULT_SETTINGS.musicFilter
+    musicFilter: isMusicFilter(saved.musicFilter) ? saved.musicFilter : DEFAULT_SETTINGS.musicFilter,
+    reactBackgroundToMusic: typeof saved.reactBackgroundToMusic === "boolean"
+      ? saved.reactBackgroundToMusic
+      : DEFAULT_SETTINGS.reactBackgroundToMusic
   };
 }
 
@@ -857,7 +862,11 @@ export default function HomePage() {
         aria-hidden="true"
       >
         <div className="album-cover-layer" style={{ backgroundImage: `url("${currentTrack.cover}")` }} />
-        <AlbumLiquidBackground cover={currentTrack.cover} analyser={backgroundAnalyser} />
+        <AlbumLiquidBackground
+          cover={currentTrack.cover}
+          analyser={backgroundAnalyser}
+          reactToMusic={settings.reactBackgroundToMusic}
+        />
         <div className="album-shade" />
       </div>
       {([0, 1] as const).map((deck) => (
@@ -1074,6 +1083,16 @@ export default function HomePage() {
               <div className="setting-item">
                 <div><strong>Remember liked songs</strong><p>Keep your liked tracks saved in this browser.</p></div>
                 <button className={`setting-switch${settings.saveLikedSongs ? " on" : ""}`} role="switch" aria-checked={settings.saveLikedSongs} aria-label="Remember liked songs" onClick={() => setSettings((value) => ({ ...value, saveLikedSongs: !value.saveLikedSongs }))}><span /></button>
+              </div>
+              <div className="setting-item">
+                <div><strong>React background to music</strong><p>Let the album liquid move with the sound.</p></div>
+                <button
+                  className={`setting-switch${settings.reactBackgroundToMusic ? " on" : ""}`}
+                  role="switch"
+                  aria-checked={settings.reactBackgroundToMusic}
+                  aria-label="React background to music"
+                  onClick={() => setSettings((value) => ({ ...value, reactBackgroundToMusic: !value.reactBackgroundToMusic }))}
+                ><span /></button>
               </div>
               <div className="setting-item setting-item-select">
                 <div><strong>Crossfade</strong><p>Blend into the next song before this one ends.</p></div>
