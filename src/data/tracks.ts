@@ -95,7 +95,7 @@ export const tracks: Track[] = [
     year: 2014,
     audio: mediaUrl("audio/fucked-my-way-up-to-the-top.mp3"),
     cover: mediaUrl("covers/fucked-my-way-up-to-the-top.jpg"),
-    lyricsFile: mediaUrl("lyrics/fucked-my-way-up-to-the-top.lrc"),
+    lyricsFile: mediaUrl("lyrics/fucked-my-way-up-to-the-top.yaml"),
     duration: 212,
     color: "#b28a66"
   },
@@ -107,7 +107,7 @@ export const tracks: Track[] = [
     year: 2007,
     audio: mediaUrl("audio/fluorescent-adolescent.mp3"),
     cover: mediaUrl("covers/fluorescent-adolescent.jpg"),
-    lyricsFile: mediaUrl("lyrics/fluorescent-adolescent.lrc"),
+    lyricsFile: mediaUrl("lyrics/fluorescent-adolescent.yaml"),
     duration: 184,
     color: "#d18b53"
   },
@@ -119,7 +119,7 @@ export const tracks: Track[] = [
     year: 2021,
     audio: mediaUrl("audio/everything-sucks.mp3"),
     cover: mediaUrl("covers/everything-sucks.jpg"),
-    lyricsFile: mediaUrl("lyrics/everything-sucks.lrc"),
+    lyricsFile: mediaUrl("lyrics/everything-sucks.yaml"),
     duration: 115,
     color: "#9d83aa"
   },
@@ -131,7 +131,7 @@ export const tracks: Track[] = [
     year: 2024,
     audio: mediaUrl("audio/espresso.mp3"),
     cover: mediaUrl("covers/espresso.jpg"),
-    lyricsFile: mediaUrl("lyrics/espresso.lrc"),
+    lyricsFile: mediaUrl("lyrics/espresso.yaml"),
     duration: 175,
     color: "#ce9b58"
   },
@@ -143,7 +143,7 @@ export const tracks: Track[] = [
     year: 2020,
     audio: mediaUrl("audio/dancing-in-my-room.mp3"),
     cover: mediaUrl("covers/dancing-in-my-room.jpg"),
-    lyricsFile: mediaUrl("lyrics/dancing-in-my-room.lrc"),
+    lyricsFile: mediaUrl("lyrics/dancing-in-my-room.yaml"),
     duration: 180,
     color: "#9672b2"
   },

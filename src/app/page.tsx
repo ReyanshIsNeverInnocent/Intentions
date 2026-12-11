@@ -242,8 +242,8 @@ function getActiveLineIndex(lines: LyricLine[], playbackTime: number): number {
 
 function getWordEmphasis(progress: number) {
   const scale = progress <= 0.7
-    ? 0.95 + (0.11 * progress) / 0.7
-    : 1.06 - (0.06 * (progress - 0.7)) / 0.3;
+    ? 0.97 + (0.105 * progress) / 0.7
+    : 1.075 - (0.075 * (progress - 0.7)) / 0.3;
   const lift = progress <= 0.9
     ? 0.01 - ((0.01 + 1 / 60) * progress) / 0.9
     : (-1 / 60) * (1 - (progress - 0.9) / 0.1);
@@ -332,10 +332,10 @@ function LyricsText({ lines, currentTime, duration, loading, error, isPlaying, a
           "--word-progress": `${progress * 116 - 8}%`,
           "--word-scale": emphasis.scale.toFixed(3),
           "--word-offset": `${emphasis.lift.toFixed(4)}em`,
-          "--word-glow-blur": `${(4 + emphasis.glow * 4).toFixed(2)}px`,
-          "--word-glow-opacity": (emphasis.glow * 0.48).toFixed(3),
-          "--word-halo-blur": `${(8 + emphasis.glow * 18).toFixed(2)}px`,
-          "--word-halo-share": `${(emphasis.glow * 40).toFixed(2)}%`
+          "--word-glow-blur": `${(5 + emphasis.glow * 7).toFixed(2)}px`,
+          "--word-glow-opacity": (emphasis.glow * 0.64).toFixed(3),
+          "--word-halo-blur": `${(10 + emphasis.glow * 22).toFixed(2)}px`,
+          "--word-halo-share": `${(emphasis.glow * 55).toFixed(2)}%`
         };
         if (state === "sung") properties["--word-progress"] = "108%";
         Object.entries(properties).forEach(([name, value]) => {
