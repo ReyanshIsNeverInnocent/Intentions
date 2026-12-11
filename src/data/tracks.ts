@@ -182,7 +182,7 @@ export const tracks: Track[] = [
     lyricsFile: mediaUrl("lyrics/american-pie.yaml"),
     duration: 513,
     color: "#a5825d"
-  },
+  }, 
   {
     id: "lust-for-life",
     title: "Lust for Life",
