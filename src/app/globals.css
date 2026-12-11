@@ -64,7 +64,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible
   filter: blur(12px) saturate(1.3);
   opacity: 0.88;
   transform: scale(1.12);
-  animation: cover-current 24s ease-in-out infinite;
+  animation: cover-current 40s ease-in-out infinite;
   will-change: transform;
   transition: background-image 500ms ease;
 }
@@ -85,7 +85,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible
 }
 .album-liquid-canvas.is-ready {
   opacity: 1;
-  animation: liquid-canvas-drift 18s ease-in-out infinite;
+  animation: liquid-canvas-drift 42s ease-in-out infinite;
 }
 .album-shade {
   position: absolute;

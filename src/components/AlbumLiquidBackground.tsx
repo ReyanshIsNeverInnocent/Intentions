@@ -10,9 +10,9 @@ type AlbumLiquidBackgroundProps = {
 };
 
 const BASE_MOTION = {
-  animationSpeed: 2.8,
+  animationSpeed: 0.85,
   warpIntensity: 1,
-  scale: 1.2
+  scale: 1.15
 };
 
 export default function AlbumLiquidBackground({ cover, analyser, reactToMusic }: AlbumLiquidBackgroundProps) {
@@ -103,13 +103,13 @@ export default function AlbumLiquidBackground({ cover, analyser, reactToMusic }:
           const amplitude = (sample - 128) / 128;
           energySquares += amplitude * amplitude;
         });
-        const energy = Math.min(1, Math.sqrt(energySquares / waveform.length) * 6);
-        const response = energy > smoothedEnergy ? 0.42 : 0.18;
+        const energy = Math.min(1, Math.sqrt(energySquares / waveform.length) * 5);
+        const response = energy > smoothedEnergy ? 0.18 : 0.08;
         smoothedEnergy += (energy - smoothedEnergy) * response;
         currentRenderer.setOptions({
-          animationSpeed: 2.5 + smoothedEnergy * 7,
+          animationSpeed: 0.85 + smoothedEnergy * 1.8,
           warpIntensity: 0.94 + smoothedEnergy * 0.06,
-          scale: 1.16 + smoothedEnergy * 0.38
+          scale: 1.12 + smoothedEnergy * 0.16
         });
         lastEnergyUpdate = timestamp;
       }
