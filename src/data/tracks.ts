@@ -214,7 +214,7 @@ export const tracks: Track[] = [
     year: 2020,
     audio: mediaUrl("audio/jupiter.mp3"),
     cover: mediaUrl("covers/jupiter.jpg"),
-    lyricsFile: mediaUrl("lyrics/jupiter.lrc"),
+    lyricsFile: mediaUrl("lyrics/jupiter.yaml"),
     duration: 192,
     color: "#a54436"
   },
@@ -289,5 +289,29 @@ export const tracks: Track[] = [
     lyricsFile: mediaUrl("lyrics/jvke-her.yaml"),
     duration: 144,
     color: "#56694a"
+  },
+  {
+    id: "tears",
+    title: "Tears",
+    artist: "Sabrina Carpenter",
+    album: "Man's Best Friend (Bonus Track Version)",
+    year: 2025,
+    audio: mediaUrl("audio/tears.mp3"),
+    cover: mediaUrl("covers/tears.jpg"),
+    lyricsFile: mediaUrl("lyrics/tears.yaml"),
+    duration: 160,
+    color: "#4d9f9b"
+  },
+  {
+    id: "kiss-land",
+    title: "Kiss Land",
+    artist: "The Weeknd",
+    album: "Kiss Land (Deluxe)",
+    year: 2013,
+    audio: mediaUrl("audio/kiss-land.mp3"),
+    cover: mediaUrl("covers/kiss-land.jpg"),
+    lyricsFile: mediaUrl("lyrics/kiss-land.yaml"),
+    duration: 455,
+    color: "#3eb17e"
   }
 ];

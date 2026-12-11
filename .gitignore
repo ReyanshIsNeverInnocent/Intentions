@@ -26,7 +26,6 @@ pnpm-debug.log*
 /public/lyrics/*.yaml
 /public/covers/*.jpg
 /public/covers/*.png
-/xnew-media
 
 # Reference material
 /reference/

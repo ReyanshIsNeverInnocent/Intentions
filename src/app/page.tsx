@@ -52,6 +52,7 @@ type AudioGraph = {
   deckGains: [GainNode, GainNode];
   masterGain: GainNode;
   filters: [BiquadFilterNode, BiquadFilterNode, BiquadFilterNode];
+  analyser: AnalyserNode;
 };
 
 const MUSIC_FILTERS: Record<MusicFilter, { label: string; gains: [number, number, number] }> = {
@@ -242,14 +243,14 @@ function getActiveLineIndex(lines: LyricLine[], playbackTime: number): number {
 }
 
 function getWordEmphasis(progress: number) {
-  const scale = progress <= 0.7
-    ? 0.97 + (0.105 * progress) / 0.7
-    : 1.075 - (0.075 * (progress - 0.7)) / 0.3;
-  const lift = progress <= 0.9
-    ? 0.01 - ((0.01 + 1 / 60) * progress) / 0.9
-    : (-1 / 60) * (1 - (progress - 0.9) / 0.1);
-  const glow = progress <= 0.15
-    ? progress / 0.15
+  const scale = progress <= 0.68
+    ? 0.96 + (0.14 * progress) / 0.68
+    : 1.1 - (0.1 * (progress - 0.68)) / 0.32;
+  const lift = progress <= 0.55
+    ? 0.02 - (0.065 * progress) / 0.55
+    : -0.045 * (1 - (progress - 0.55) / 0.45);
+  const glow = progress <= 0.12
+    ? progress / 0.12
     : progress <= 0.6
       ? 1
       : (1 - progress) / 0.4;
@@ -333,10 +334,11 @@ function LyricsText({ lines, currentTime, duration, loading, error, isPlaying, a
           "--word-progress": `${progress * 116 - 8}%`,
           "--word-scale": emphasis.scale.toFixed(3),
           "--word-offset": `${emphasis.lift.toFixed(4)}em`,
-          "--word-glow-blur": `${(5 + emphasis.glow * 7).toFixed(2)}px`,
-          "--word-glow-opacity": (emphasis.glow * 0.64).toFixed(3),
-          "--word-halo-blur": `${(10 + emphasis.glow * 22).toFixed(2)}px`,
-          "--word-halo-share": `${(emphasis.glow * 55).toFixed(2)}%`
+          "--word-glow-blur": `${(8 + emphasis.glow * 14).toFixed(2)}px`,
+          "--word-glow-opacity": (emphasis.glow * 0.92).toFixed(3),
+          "--word-halo-blur": `${(14 + emphasis.glow * 26).toFixed(2)}px`,
+          "--word-halo-share": `${(emphasis.glow * 78).toFixed(2)}%`,
+          "--word-halo-scale": (0.82 + emphasis.glow * 0.38).toFixed(3)
         };
         if (state === "sung") properties["--word-progress"] = "108%";
         Object.entries(properties).forEach(([name, value]) => {
@@ -416,7 +418,7 @@ function LyricsText({ lines, currentTime, duration, loading, error, isPlaying, a
           return (
             <button
               type="button"
-              className={`lyrics-line${isSeparator ? " separator" : lineState}`}
+              className={`lyrics-line${isSeparator ? " separator" : lineState}${!isSeparator && !line.words ? " line-synced" : ""}`}
               key={`${line.time ?? "gap"}-${lineIndex}`}
               data-line-index={lineIndex}
               ref={isActive ? activeLineRef : null}
@@ -465,6 +467,7 @@ export default function HomePage() {
   const [lyricsLoading, setLyricsLoading] = useState(Boolean(tracks[0].lyricsFile));
   const [lyricsError, setLyricsError] = useState("");
   const [notice, setNotice] = useState("");
+  const [backgroundAnalyser, setBackgroundAnalyser] = useState<AnalyserNode | null>(null);
   const audioRefs = useRef<[HTMLAudioElement | null, HTMLAudioElement | null]>([null, null]);
   const activeDeckRef = useRef<0 | 1>(0);
   const audioGraphRef = useRef<AudioGraph | null>(null);
@@ -496,6 +499,9 @@ export default function HomePage() {
       context.createBiquadFilter(),
       context.createBiquadFilter()
     ];
+    const analyser = context.createAnalyser();
+    analyser.fftSize = 256;
+    analyser.smoothingTimeConstant = 0.72;
     const masterGain = context.createGain();
     filters[0].type = "lowshelf";
     filters[0].frequency.value = 180;
@@ -506,7 +512,8 @@ export default function HomePage() {
     filters[2].frequency.value = 4000;
     filters[0].connect(filters[1]);
     filters[1].connect(filters[2]);
-    filters[2].connect(masterGain);
+    filters[2].connect(analyser);
+    analyser.connect(masterGain);
     masterGain.connect(context.destination);
 
     [firstAudio, secondAudio].forEach((audio, index) => {
@@ -517,10 +524,11 @@ export default function HomePage() {
       audio.volume = 1;
     });
 
-    const graph = { context, deckGains, masterGain, filters };
+    const graph = { context, deckGains, masterGain, filters, analyser };
     masterGain.gain.value = isMuted ? 0 : volume;
     applyMusicFilter(graph, settings.musicFilter);
     audioGraphRef.current = graph;
+    setBackgroundAnalyser(analyser);
     return graph;
   }, [isMuted, settings.musicFilter, volume]);
 
@@ -849,7 +857,7 @@ export default function HomePage() {
         aria-hidden="true"
       >
         <div className="album-cover-layer" style={{ backgroundImage: `url("${currentTrack.cover}")` }} />
-        <AlbumLiquidBackground cover={currentTrack.cover} />
+        <AlbumLiquidBackground cover={currentTrack.cover} analyser={backgroundAnalyser} />
         <div className="album-shade" />
       </div>
       {([0, 1] as const).map((deck) => (
