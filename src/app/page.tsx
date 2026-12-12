@@ -724,6 +724,29 @@ export default function HomePage() {
     setCurrentTime(value);
   };
 
+  useEffect(() => {
+    const pageTitle = `${currentTrack.title} - ${currentTrack.artist} | Intentions`;
+    document.title = pageTitle;
+
+    if ("mediaSession" in navigator && "MediaMetadata" in window) {
+      navigator.mediaSession.metadata = new window.MediaMetadata({
+        title: currentTrack.title,
+        artist: currentTrack.artist,
+        album: currentTrack.album,
+        artwork: [{ src: currentTrack.cover }]
+      });
+    }
+
+    return () => {
+      if ("mediaSession" in navigator) navigator.mediaSession.metadata = null;
+    };
+  }, [currentTrack]);
+
+  useEffect(() => {
+    if (!("mediaSession" in navigator)) return;
+    navigator.mediaSession.playbackState = isPlaying ? "playing" : "paused";
+  }, [isPlaying]);
+
   const toggleLike = (id: string) => {
     setLikedIds((ids) => ids.includes(id) ? ids.filter((item) => item !== id) : [...ids, id]);
   };
