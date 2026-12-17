@@ -78,6 +78,15 @@ function applyMusicFilter(graph: AudioGraph, preset: MusicFilter) {
   high.gain.setTargetAtTime(highGain, now, 0.04);
 }
 
+function createShuffleBag(currentTrackId: string): string[] {
+  const bag = tracks.filter((track) => track.id !== currentTrackId).map((track) => track.id);
+  for (let index = bag.length - 1; index > 0; index -= 1) {
+    const swapIndex = Math.floor(Math.random() * (index + 1));
+    [bag[index], bag[swapIndex]] = [bag[swapIndex], bag[index]];
+  }
+  return bag;
+}
+
 function normalizeSettings(value: unknown): PlayerSettings {
   if (typeof value !== "object" || value === null) return DEFAULT_SETTINGS;
   const saved = value as Record<string, unknown>;
@@ -480,6 +489,11 @@ export default function HomePage() {
   const transitionTimerRef = useRef<number | null>(null);
   const transitionIdRef = useRef(0);
   const transitioningRef = useRef(false);
+  const activeTrackIdRef = useRef(tracks[0].id);
+  const shuffleRef = useRef(false);
+  const shuffleBagRef = useRef<string[]>([]);
+  const shuffleHistoryRef = useRef<string[]>([tracks[0].id]);
+  const shufflePositionRef = useRef(0);
 
   const currentTrack = tracks.find((track) => track.id === currentId) ?? tracks[0];
   const visibleTracks = useMemo(() => {
@@ -559,13 +573,55 @@ export default function HomePage() {
   }, []);
 
   const getRelativeTrack = useCallback((direction: 1 | -1) => {
-    const index = tracks.findIndex((track) => track.id === currentId);
-    if (shuffle && direction === 1 && tracks.length > 1) {
-      const choices = tracks.filter((track) => track.id !== currentId);
-      return choices[Math.floor(Math.random() * choices.length)];
+    if (shuffleRef.current) {
+      const history = shuffleHistoryRef.current;
+      const position = shufflePositionRef.current;
+      const historyIndex = direction === 1 ? position + 1 : position - 1;
+      if (historyIndex >= 0 && historyIndex < history.length) {
+        const historyTrack = tracks.find((track) => track.id === history[historyIndex]);
+        if (historyTrack) return historyTrack;
+      }
+
+      if (direction === 1) {
+        if (shuffleBagRef.current.length === 0) {
+          const currentTrackId = activeTrackIdRef.current;
+          shuffleHistoryRef.current = [currentTrackId];
+          shufflePositionRef.current = 0;
+          shuffleBagRef.current = createShuffleBag(currentTrackId);
+        }
+        const nextShuffleTrackId = shuffleBagRef.current[0];
+        const nextShuffleTrack = tracks.find((track) => track.id === nextShuffleTrackId);
+        if (nextShuffleTrack) return nextShuffleTrack;
+      }
     }
+    const index = tracks.findIndex((track) => track.id === activeTrackIdRef.current);
     return tracks[(index + direction + tracks.length) % tracks.length];
-  }, [currentId, shuffle]);
+  }, []);
+
+  const toggleShuffle = useCallback(() => {
+    const enabled = !shuffleRef.current;
+    const currentTrackId = activeTrackIdRef.current;
+    shuffleRef.current = enabled;
+    shuffleHistoryRef.current = [currentTrackId];
+    shufflePositionRef.current = 0;
+    shuffleBagRef.current = enabled ? createShuffleBag(currentTrackId) : [];
+    setShuffle(enabled);
+  }, []);
+
+  const commitShuffleTrack = useCallback((trackId: string) => {
+    if (!shuffleRef.current) return;
+    const history = shuffleHistoryRef.current;
+    const existingIndex = history.indexOf(trackId);
+    if (existingIndex >= 0) {
+      shufflePositionRef.current = existingIndex;
+    } else {
+      const nextHistory = history.slice(0, shufflePositionRef.current + 1);
+      nextHistory.push(trackId);
+      shuffleHistoryRef.current = nextHistory;
+      shufflePositionRef.current = nextHistory.length - 1;
+    }
+    shuffleBagRef.current = shuffleBagRef.current.filter((queuedTrackId) => queuedTrackId !== trackId);
+  }, []);
 
   const preloadNextTrack = useCallback((track: Track, deck: 0 | 1) => {
     if (shuffle || repeatMode === "track") return;
@@ -640,6 +696,8 @@ export default function HomePage() {
     }
 
     activeDeckRef.current = toDeck;
+    activeTrackIdRef.current = track.id;
+    commitShuffleTrack(track.id);
     setCurrentId(track.id);
     setCurrentTime(toAudio.currentTime);
     setDuration(Number.isFinite(toAudio.duration) && toAudio.duration > 0 ? toAudio.duration : track.duration);
@@ -676,7 +734,7 @@ export default function HomePage() {
       transitioningRef.current = false;
       preloadNextTrack(track, fromDeck);
     }
-  }, [cancelTransition, ensureAudioGraph, preloadNextTrack]);
+  }, [cancelTransition, commitShuffleTrack, ensureAudioGraph, preloadNextTrack]);
 
   const playTrack = useCallback(async (track: Track) => {
     const activeDeck = activeDeckRef.current;
@@ -747,12 +805,42 @@ export default function HomePage() {
     playRelative(1);
   }, [currentId, currentTrack.title, duration, playRelative, repeatMode, shuffle]);
 
-  const seek = (value: number) => {
+  const seek = useCallback((value: number) => {
     const audio = audioRefs.current[activeDeckRef.current];
     if (!audio || !Number.isFinite(value)) return;
-    audio.currentTime = value;
-    setCurrentTime(value);
-  };
+    const seekDuration = Number.isFinite(audio.duration) && audio.duration > 0 ? audio.duration : duration;
+    const seekTime = Math.max(0, Math.min(value, seekDuration));
+    audio.currentTime = seekTime;
+    setCurrentTime(seekTime);
+  }, [duration]);
+
+  const handlePrevious = useCallback(() => {
+    const audio = audioRefs.current[activeDeckRef.current];
+    if (audio && audio.currentTime > 3) {
+      seek(0);
+      return;
+    }
+    playRelative(-1);
+  }, [playRelative, seek]);
+
+  const handleMediaPlay = useCallback(() => {
+    const audio = audioRefs.current[activeDeckRef.current];
+    if (audio?.paused) void playTrack(currentTrack);
+  }, [currentTrack, playTrack]);
+
+  const handleMediaPause = useCallback(() => {
+    const activeDeck = activeDeckRef.current;
+    const audio = audioRefs.current[activeDeck];
+    if (!transitioningRef.current && (!audio || audio.paused)) return;
+    cancelTransition(activeDeck);
+    audioRefs.current.forEach((deck) => deck?.pause());
+    setIsPlaying(false);
+  }, [cancelTransition]);
+
+  const handleMediaStop = useCallback(() => {
+    handleMediaPause();
+    seek(0);
+  }, [handleMediaPause, seek]);
 
   useEffect(() => {
     const pageTitle = `${currentTrack.title} - ${currentTrack.artist} | Intentions`;
@@ -774,8 +862,68 @@ export default function HomePage() {
 
   useEffect(() => {
     if (!("mediaSession" in navigator)) return;
+    const mediaSession = navigator.mediaSession;
+    const actionHandlers: Array<[MediaSessionAction, MediaSessionActionHandler]> = [
+      ["play", handleMediaPlay],
+      ["pause", handleMediaPause],
+      ["stop", handleMediaStop],
+      ["previoustrack", handlePrevious],
+      ["nexttrack", () => playRelative(1)],
+      ["seekbackward", ({ seekOffset }) => {
+        const audio = audioRefs.current[activeDeckRef.current];
+        if (audio) seek(audio.currentTime - (seekOffset ?? 10));
+      }],
+      ["seekforward", ({ seekOffset }) => {
+        const audio = audioRefs.current[activeDeckRef.current];
+        if (audio) seek(audio.currentTime + (seekOffset ?? 10));
+      }],
+      ["seekto", ({ seekTime }) => {
+        if (seekTime !== undefined) seek(seekTime);
+      }]
+    ];
+    const registeredActions: MediaSessionAction[] = [];
+
+    actionHandlers.forEach(([action, handler]) => {
+      try {
+        mediaSession.setActionHandler(action, handler);
+        registeredActions.push(action);
+      } catch (error) {
+        if (error instanceof TypeError || (error instanceof DOMException && error.name === "NotSupportedError")) {
+          console.info(`Media session action "${action}" is not supported in this browser.`);
+          return;
+        }
+        throw error;
+      }
+    });
+
+    return () => {
+      registeredActions.forEach((action) => mediaSession.setActionHandler(action, null));
+    };
+  }, [handleMediaPause, handleMediaPlay, handleMediaStop, handlePrevious, playRelative, seek]);
+
+  useEffect(() => {
+    if (!("mediaSession" in navigator)) return;
     navigator.mediaSession.playbackState = isPlaying ? "playing" : "paused";
   }, [isPlaying]);
+
+  useEffect(() => {
+    if (!("mediaSession" in navigator) || typeof navigator.mediaSession.setPositionState !== "function") return;
+    const audio = audioRefs.current[activeDeckRef.current];
+    const audioDuration = audio?.duration;
+    const positionDuration = typeof audioDuration === "number" && Number.isFinite(audioDuration) && audioDuration > 0
+      ? audioDuration
+      : duration;
+    if (!Number.isFinite(positionDuration) || positionDuration <= 0) return;
+    try {
+      navigator.mediaSession.setPositionState({
+        duration: positionDuration,
+        playbackRate: audio?.playbackRate || 1,
+        position: Math.max(0, Math.min(currentTime, positionDuration))
+      });
+    } catch (error) {
+      console.warn("Could not update the media session playback position.", error);
+    }
+  }, [currentTime, duration]);
 
   const toggleLike = (id: string) => {
     setLikedIds((ids) => ids.includes(id) ? ids.filter((item) => item !== id) : [...ids, id]);
@@ -998,8 +1146,8 @@ export default function HomePage() {
 
           <div className="main-controls">
             <div className="transport-controls">
-              <button className={`small-control${shuffle ? " active" : ""}`} onClick={() => setShuffle((value) => !value)} aria-label="Toggle shuffle" aria-pressed={shuffle}><Shuffle size={17} /></button>
-              <button className="small-control" onClick={() => playRelative(-1)} aria-label="Previous track"><SkipBack size={19} fill="currentColor" /></button>
+              <button className={`small-control${shuffle ? " active" : ""}`} onClick={toggleShuffle} aria-label="Toggle shuffle" aria-pressed={shuffle}><Shuffle size={17} /></button>
+              <button className="small-control" onClick={handlePrevious} aria-label="Previous track or restart current track"><SkipBack size={19} fill="currentColor" /></button>
               <button className="big-play" onClick={() => void playTrack(currentTrack)} aria-label={isPlaying ? "Pause" : "Play"}>
                 {isPlaying ? <Pause size={21} fill="currentColor" /> : <Play size={21} fill="currentColor" />}
               </button>
