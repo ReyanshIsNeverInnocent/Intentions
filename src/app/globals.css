@@ -160,7 +160,8 @@ button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible
 .transport-controls { display: flex; align-items: center; justify-content: center; gap: clamp(9px, 2.2vw, 20px); }
 .small-control, .big-play { display: grid; flex: 0 0 auto; place-items: center; border: 0; }
 .small-control { width: 34px; height: 34px; border-radius: 50%; background: transparent; color: var(--muted); transition: background 150ms ease, color 150ms ease; }
-.small-control:hover, .small-control.active { background: rgba(255, 255, 255, 0.1); color: var(--accent); }
+.small-control:hover { background: rgba(255, 255, 255, 0.1); color: var(--accent); }
+.small-control.active { background: transparent; color: var(--accent); }
 .big-play { width: 49px; height: 49px; border-radius: 17px; background: var(--accent); color: #171820; box-shadow: 0 6px 20px color-mix(in srgb, var(--accent), transparent 78%); transition: background-color 350ms ease, transform 150ms ease; }
 .big-play:hover { transform: rotate(-4deg) scale(1.04); }
 

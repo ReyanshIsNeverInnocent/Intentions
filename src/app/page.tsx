@@ -6,6 +6,7 @@ import {
   Pause,
   Play,
   Repeat,
+  Repeat1,
   Search,
   Shuffle,
   SkipBack,
@@ -459,7 +460,7 @@ export default function HomePage() {
   const [volume, setVolume] = useState(0.75);
   const [isMuted, setIsMuted] = useState(false);
   const [shuffle, setShuffle] = useState(false);
-  const [repeat, setRepeat] = useState(false);
+  const [repeatMode, setRepeatMode] = useState<"off" | "queue" | "track">("off");
   const [query, setQuery] = useState("");
   const [favoritesOnly, setFavoritesOnly] = useState(false);
   const [likedIds, setLikedIds] = useState<string[]>([]);
@@ -566,6 +567,31 @@ export default function HomePage() {
     return tracks[(index + direction + tracks.length) % tracks.length];
   }, [currentId, shuffle]);
 
+  const preloadNextTrack = useCallback((track: Track, deck: 0 | 1) => {
+    if (shuffle || repeatMode === "track") return;
+    const audio = audioRefs.current[deck];
+    if (!audio || !audio.paused) return;
+    const index = tracks.findIndex((item) => item.id === track.id);
+    const nextTrack = tracks[(index + 1) % tracks.length];
+    const requestedSource = new URL(nextTrack.audio, window.location.href).href;
+    if (audio.src === requestedSource) return;
+    audio.src = nextTrack.audio;
+    audio.load();
+  }, [repeatMode, shuffle]);
+
+  useEffect(() => {
+    const activeAudio = audioRefs.current[0];
+    const standbyAudio = audioRefs.current[1];
+    if (activeAudio && !activeAudio.src) {
+      activeAudio.src = tracks[0].audio;
+      activeAudio.load();
+    }
+    if (standbyAudio && !standbyAudio.src) {
+      standbyAudio.src = tracks[1].audio;
+      standbyAudio.load();
+    }
+  }, []);
+
   const switchToTrack = useCallback(async (track: Track, requestedFadeSeconds: number) => {
     const fromDeck = activeDeckRef.current;
     const toDeck: 0 | 1 = fromDeck === 0 ? 1 : 0;
@@ -580,7 +606,6 @@ export default function HomePage() {
     let graph: AudioGraph;
     try {
       graph = ensureAudioGraph();
-      await graph.context.resume();
     } catch {
       if (transitionId === transitionIdRef.current) {
         transitioningRef.current = false;
@@ -591,24 +616,26 @@ export default function HomePage() {
     if (transitionId !== transitionIdRef.current) return;
 
     toAudio.pause();
-    toAudio.src = track.audio;
-    toAudio.load();
+    const requestedSource = new URL(track.audio, window.location.href).href;
+    if (toAudio.src !== requestedSource) {
+      toAudio.src = track.audio;
+      toAudio.load();
+    }
     const now = graph.context.currentTime;
     graph.deckGains[toDeck].gain.cancelScheduledValues(now);
     graph.deckGains[toDeck].gain.setValueAtTime(0, now);
 
     try {
-      await toAudio.play();
+      await Promise.all([graph.context.resume(), toAudio.play()]);
     } catch {
-      if (transitionId === transitionIdRef.current) {
-        transitioningRef.current = false;
-        setIsPlaying(!fromAudio.paused);
-        setNotice(`Couldn't play ${track.title}. Check its audio file in Supabase Storage.`);
-      }
+      if (transitionId !== transitionIdRef.current) return;
+      toAudio.pause();
+      transitioningRef.current = false;
+      setIsPlaying(!fromAudio.paused);
+      setNotice(`Couldn't play ${track.title}. Check its audio file in Supabase Storage.`);
       return;
     }
     if (transitionId !== transitionIdRef.current) {
-      toAudio.pause();
       return;
     }
 
@@ -640,14 +667,16 @@ export default function HomePage() {
         fromGain.setValueAtTime(0, graph.context.currentTime);
         transitionTimerRef.current = null;
         transitioningRef.current = false;
+        preloadNextTrack(track, fromDeck);
       }, fadeSeconds * 1000);
     } else {
       fromAudio.pause();
       graph.deckGains[fromDeck].gain.setValueAtTime(0, graph.context.currentTime);
       graph.deckGains[toDeck].gain.setValueAtTime(1, graph.context.currentTime);
       transitioningRef.current = false;
+      preloadNextTrack(track, fromDeck);
     }
-  }, [cancelTransition, ensureAudioGraph]);
+  }, [cancelTransition, ensureAudioGraph, preloadNextTrack]);
 
   const playTrack = useCallback(async (track: Track) => {
     const activeDeck = activeDeckRef.current;
@@ -690,17 +719,18 @@ export default function HomePage() {
     if (deck !== activeDeckRef.current) return;
     setCurrentTime(audio.currentTime);
     const fadeSeconds = settings.crossfadeSeconds;
-    if (fadeSeconds === 0 || repeat || audio.paused || transitioningRef.current || !Number.isFinite(audio.duration)) return;
+    if (fadeSeconds === 0 || repeatMode === "track" || audio.paused || transitioningRef.current || !Number.isFinite(audio.duration)) return;
     const remaining = audio.duration - audio.currentTime;
     if (remaining > fadeSeconds) return;
     const currentIndex = tracks.findIndex((track) => track.id === currentId);
-    if (!shuffle && currentIndex === tracks.length - 1) return;
+    if (repeatMode === "off" && !shuffle && currentIndex === tracks.length - 1) return;
     void switchToTrack(getRelativeTrack(1), Math.min(fadeSeconds, remaining));
-  }, [currentId, getRelativeTrack, repeat, settings.crossfadeSeconds, shuffle, switchToTrack]);
+  }, [currentId, getRelativeTrack, repeatMode, settings.crossfadeSeconds, shuffle, switchToTrack]);
 
   const handleEnded = useCallback(() => {
+    if (transitioningRef.current) return;
     const audio = audioRefs.current[activeDeckRef.current];
-    if (repeat && audio) {
+    if (repeatMode === "track" && audio) {
       audio.currentTime = 0;
       void audio.play().then(() => setIsPlaying(true)).catch(() => {
         setIsPlaying(false);
@@ -709,13 +739,13 @@ export default function HomePage() {
       return;
     }
     const index = tracks.findIndex((track) => track.id === currentId);
-    if (!shuffle && index === tracks.length - 1) {
+    if (repeatMode === "off" && !shuffle && index === tracks.length - 1) {
       setIsPlaying(false);
       setCurrentTime(duration);
       return;
     }
     playRelative(1);
-  }, [currentId, currentTrack.title, duration, playRelative, repeat, shuffle]);
+  }, [currentId, currentTrack.title, duration, playRelative, repeatMode, shuffle]);
 
   const seek = (value: number) => {
     const audio = audioRefs.current[activeDeckRef.current];
@@ -897,7 +927,7 @@ export default function HomePage() {
           key={deck}
           ref={(element) => { audioRefs.current[deck] = element; }}
           crossOrigin="anonymous"
-          preload="metadata"
+          preload="auto"
           onTimeUpdate={(event) => handleTimeUpdate(deck, event.currentTarget)}
           onLoadedMetadata={(event) => {
             if (activeDeckRef.current !== deck) return;
@@ -974,7 +1004,15 @@ export default function HomePage() {
                 {isPlaying ? <Pause size={21} fill="currentColor" /> : <Play size={21} fill="currentColor" />}
               </button>
               <button className="small-control" onClick={() => playRelative(1)} aria-label="Next track"><SkipForward size={19} fill="currentColor" /></button>
-              <button className={`small-control${repeat ? " active" : ""}`} onClick={() => setRepeat((value) => !value)} aria-label="Toggle repeat" aria-pressed={repeat}><Repeat size={17} /></button>
+              <button
+                className={`small-control${repeatMode !== "off" ? " active" : ""}`}
+                onClick={() => setRepeatMode((mode) => mode === "off" ? "queue" : mode === "queue" ? "track" : "off")}
+                aria-label={repeatMode === "off" ? "Enable repeat queue" : repeatMode === "queue" ? "Enable repeat track" : "Disable repeat"}
+                aria-pressed={repeatMode !== "off"}
+                title={repeatMode === "off" ? "Repeat queue" : repeatMode === "queue" ? "Repeat track" : "Turn repeat off"}
+              >
+                {repeatMode === "track" ? <Repeat1 size={17} /> : <Repeat size={17} />}
+              </button>
             </div>
 
             <div className="progress-area">
