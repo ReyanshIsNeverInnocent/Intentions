@@ -3,6 +3,8 @@
 import {
   AudioLines,
   Heart,
+  Maximize2,
+  Minimize2,
   Pause,
   Play,
   Repeat,
@@ -476,6 +478,7 @@ export default function HomePage() {
   const [likesReady, setLikesReady] = useState(false);
   const [lyricsOpen, setLyricsOpen] = useState(false);
   const [settingsOpen, setSettingsOpen] = useState(false);
+  const [fullDisplay, setFullDisplay] = useState(false);
   const [settings, setSettings] = useState<PlayerSettings>(DEFAULT_SETTINGS);
   const [settingsReady, setSettingsReady] = useState(false);
   const [lyricLines, setLyricLines] = useState<LyricLine[]>([]);
@@ -624,16 +627,23 @@ export default function HomePage() {
   }, []);
 
   const preloadNextTrack = useCallback((track: Track, deck: 0 | 1) => {
-    if (shuffle || repeatMode === "track") return;
+    if (repeatMode === "track") return;
     const audio = audioRefs.current[deck];
     if (!audio || !audio.paused) return;
     const index = tracks.findIndex((item) => item.id === track.id);
-    const nextTrack = tracks[(index + 1) % tracks.length];
+    const nextTrack = shuffleRef.current
+      ? getRelativeTrack(1)
+      : tracks[(index + 1) % tracks.length];
     const requestedSource = new URL(nextTrack.audio, window.location.href).href;
     if (audio.src === requestedSource) return;
     audio.src = nextTrack.audio;
     audio.load();
-  }, [repeatMode, shuffle]);
+  }, [getRelativeTrack, repeatMode]);
+
+  useEffect(() => {
+    const standbyDeck = activeDeckRef.current === 0 ? 1 : 0;
+    preloadNextTrack(currentTrack, standbyDeck);
+  }, [currentTrack, preloadNextTrack, repeatMode, shuffle]);
 
   useEffect(() => {
     const activeAudio = audioRefs.current[0];
@@ -777,13 +787,15 @@ export default function HomePage() {
     if (deck !== activeDeckRef.current) return;
     setCurrentTime(audio.currentTime);
     const fadeSeconds = settings.crossfadeSeconds;
-    if (fadeSeconds === 0 || repeatMode === "track" || audio.paused || transitioningRef.current || !Number.isFinite(audio.duration)) return;
-    const remaining = audio.duration - audio.currentTime;
+    if (fadeSeconds === 0 || repeatMode === "track" || audio.paused || transitioningRef.current) return;
+    const trackDuration = Number.isFinite(audio.duration) && audio.duration > 0 ? audio.duration : duration;
+    if (!Number.isFinite(trackDuration) || trackDuration <= 0) return;
+    const remaining = trackDuration - audio.currentTime;
     if (remaining > fadeSeconds) return;
     const currentIndex = tracks.findIndex((track) => track.id === currentId);
     if (repeatMode === "off" && !shuffle && currentIndex === tracks.length - 1) return;
-    void switchToTrack(getRelativeTrack(1), Math.min(fadeSeconds, remaining));
-  }, [currentId, getRelativeTrack, repeatMode, settings.crossfadeSeconds, shuffle, switchToTrack]);
+    void switchToTrack(getRelativeTrack(1), fadeSeconds);
+  }, [currentId, duration, getRelativeTrack, repeatMode, settings.crossfadeSeconds, shuffle, switchToTrack]);
 
   const handleEnded = useCallback(() => {
     if (transitioningRef.current) return;
@@ -841,6 +853,38 @@ export default function HomePage() {
     handleMediaPause();
     seek(0);
   }, [handleMediaPause, seek]);
+
+  const openFullDisplay = useCallback(() => {
+    setFullDisplay(true);
+    if (!document.fullscreenElement && document.documentElement.requestFullscreen) {
+      void document.documentElement.requestFullscreen().catch((error: unknown) => {
+        console.info("Browser fullscreen is unavailable; using the immersive player view.", error);
+      });
+    }
+  }, []);
+
+  const closeFullDisplay = useCallback(() => {
+    setFullDisplay(false);
+    if (document.fullscreenElement) {
+      void document.exitFullscreen().catch((error: unknown) => {
+        console.info("Could not exit browser fullscreen.", error);
+      });
+    }
+  }, []);
+
+  useEffect(() => {
+    if (!fullDisplay) return;
+    const handleFullscreenChange = () => {
+      if (!document.fullscreenElement) setFullDisplay(false);
+    };
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    document.addEventListener("fullscreenchange", handleFullscreenChange);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      document.removeEventListener("fullscreenchange", handleFullscreenChange);
+    };
+  }, [fullDisplay]);
 
   useEffect(() => {
     const pageTitle = `${currentTrack.title} - ${currentTrack.artist} | Intentions`;
@@ -1033,6 +1077,10 @@ export default function HomePage() {
 
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape" && fullDisplay) {
+        closeFullDisplay();
+        return;
+      }
       if (event.key === "Escape" && (lyricsOpen || settingsOpen)) {
         setLyricsOpen(false);
         setSettingsOpen(false);
@@ -1052,7 +1100,7 @@ export default function HomePage() {
     };
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [currentTrack, duration, lyricsOpen, playTrack, settingsOpen]);
+  }, [closeFullDisplay, currentTrack, duration, fullDisplay, lyricsOpen, playTrack, settingsOpen]);
 
   const progress = duration > 0 ? Math.min(100, (currentTime / duration) * 100) : 0;
 
@@ -1099,6 +1147,111 @@ export default function HomePage() {
         />
       ))}
 
+      {fullDisplay && (
+        <section
+          className="immersive-display"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Fullscreen music player"
+          style={{ "--accent": currentTrack.color } as React.CSSProperties}
+          onDoubleClick={(event) => {
+            const target = event.target as HTMLElement;
+            if (!target.closest("button, input, .lyrics-scroll")) closeFullDisplay();
+          }}
+        >
+          <div className="immersive-backdrop" style={{ backgroundImage: `url("${currentTrack.cover}")` }} />
+          <div className="immersive-colorwash" />
+          <header className="immersive-header">
+            <div className="immersive-brand">
+              <span className="immersive-brand-mark"><img src="/branding/intentions-icon.png" alt="" /></span>
+              <span><strong>intentions</strong><small>FULL APP DISPLAY</small></span>
+            </div>
+            <button className="immersive-close" onClick={closeFullDisplay} aria-label="Exit fullscreen display" title="Exit fullscreen (Esc)">
+              <Minimize2 size={18} /><span>Exit display</span>
+            </button>
+          </header>
+
+          <div className="immersive-layout">
+            <div className="immersive-main">
+              <div className={`immersive-art${isPlaying ? " is-playing" : ""}`}>
+                <CoverArt track={currentTrack} />
+              </div>
+              <div className="immersive-track-copy">
+                <span className="immersive-eyebrow">{isPlaying ? "NOW PLAYING" : "READY WHEN YOU ARE"}</span>
+                <h1 key={currentTrack.id}>{currentTrack.title}</h1>
+                <p>{currentTrack.artist}<span> / </span>{currentTrack.album}</p>
+              </div>
+
+              <div className="immersive-controls">
+                <button className={`small-control${shuffle ? " active" : ""}`} onClick={toggleShuffle} aria-label="Toggle shuffle" aria-pressed={shuffle}><Shuffle size={18} /></button>
+                <button className="small-control" onClick={handlePrevious} aria-label="Previous track or restart current track"><SkipBack size={20} fill="currentColor" /></button>
+                <button className="big-play" onClick={() => void playTrack(currentTrack)} aria-label={isPlaying ? "Pause" : "Play"}>
+                  {isPlaying ? <Pause size={22} fill="currentColor" /> : <Play size={22} fill="currentColor" />}
+                </button>
+                <button className="small-control" onClick={() => playRelative(1)} aria-label="Next track"><SkipForward size={20} fill="currentColor" /></button>
+                <button
+                  className={`small-control${repeatMode !== "off" ? " active" : ""}`}
+                  onClick={() => setRepeatMode((mode) => mode === "off" ? "queue" : mode === "queue" ? "track" : "off")}
+                  aria-label={repeatMode === "off" ? "Enable repeat queue" : repeatMode === "queue" ? "Enable repeat track" : "Disable repeat"}
+                  aria-pressed={repeatMode !== "off"}
+                >
+                  {repeatMode === "track" ? <Repeat1 size={18} /> : <Repeat size={18} />}
+                </button>
+              </div>
+
+              <div className="immersive-progress">
+                <input
+                  type="range"
+                  min={0}
+                  max={duration || 1}
+                  step={0.1}
+                  value={Math.min(currentTime, duration || 1)}
+                  onChange={(event) => seek(Number(event.target.value))}
+                  aria-label="Seek through track"
+                  style={{ "--range-progress": `${progress}%` } as React.CSSProperties}
+                />
+                <div><span>{formatTime(currentTime)}</span><span>{formatTime(duration)}</span></div>
+              </div>
+              <div className="immersive-bottomline">
+                <span><AudioLines size={15} /> {isPlaying ? "Sound in motion" : "Your listening space"}</span>
+                <button
+                  className={`immersive-like${likedIds.includes(currentId) ? " liked" : ""}`}
+                  onClick={() => toggleLike(currentId)}
+                  aria-label={likedIds.includes(currentId) ? "Unlike track" : "Like track"}
+                  aria-pressed={likedIds.includes(currentId)}
+                >
+                  <Heart size={17} fill={likedIds.includes(currentId) ? "currentColor" : "none"} />
+                </button>
+              </div>
+            </div>
+
+            <aside className="immersive-lyrics">
+              <div className="immersive-lyrics-heading">
+                <span className="lyrics-label">WORDS FOR THIS MOMENT</span>
+                <span>{formatTime(currentTime)} <i /> {formatTime(duration)}</span>
+              </div>
+              <LyricsText
+                lines={lyricLines}
+                currentTime={currentTime}
+                duration={duration}
+                loading={lyricsLoading}
+                error={lyricsError}
+                isPlaying={isPlaying}
+                audioElement={audioRefs.current[activeDeckRef.current]}
+                onSeek={seek}
+              />
+              <div className="immersive-lyrics-footer">{currentTrack.title}<span>{currentTrack.artist}</span></div>
+            </aside>
+          </div>
+
+          <div className={`immersive-equalizer${isPlaying ? " is-playing" : ""}`} aria-hidden="true">
+            {Array.from({ length: 32 }, (_, index) => (
+              <i key={index} style={{ "--bar-height": `${7 + ((index * 13) % 25)}px`, "--bar-delay": `${(index % 9) * -0.13}s` } as React.CSSProperties} />
+            ))}
+          </div>
+        </section>
+      )}
+
       <header className="site-header">
         <a className="brand-lockup" href="#" aria-label="Intentions home">
           <span className="brand-mark"><img className="brand-logo" src="/branding/intentions-icon.png" alt="" /></span>
@@ -1106,6 +1259,7 @@ export default function HomePage() {
         </a>
         <div className="header-actions">
           <span className="header-count">{tracks.length} songs</span>
+          <button className="display-button" onClick={openFullDisplay} aria-label="Open fullscreen display" title="Open fullscreen display"><Maximize2 size={17} /></button>
           <button className="settings-button" onClick={() => setSettingsOpen(true)} aria-label="Open settings"><Settings2 size={17} /><span>Settings</span></button>
         </div>
       </header>
