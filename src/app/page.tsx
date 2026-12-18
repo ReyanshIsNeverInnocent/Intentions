@@ -1105,7 +1105,7 @@ export default function HomePage() {
   const progress = duration > 0 ? Math.min(100, (currentTime / duration) * 100) : 0;
 
   return (
-    <main className="app-shell" style={{ "--accent": currentTrack.color } as React.CSSProperties}>
+    <main className={`app-shell${fullDisplay ? " full-display-active" : ""}`} style={{ "--accent": currentTrack.color } as React.CSSProperties}>
       <div
         className="album-ambience"
         aria-hidden="true"
@@ -1159,8 +1159,9 @@ export default function HomePage() {
             if (!target.closest("button, input, .lyrics-scroll")) closeFullDisplay();
           }}
         >
-          <div className="immersive-backdrop" style={{ backgroundImage: `url("${currentTrack.cover}")` }} />
-          <div className="immersive-colorwash" />
+          <div className="immersive-scene" aria-hidden="true">
+            <div className="immersive-colorwash" />
+          </div>
           <header className="immersive-header">
             <div className="immersive-brand">
               <span className="immersive-brand-mark"><img src="/branding/intentions-icon.png" alt="" /></span>
@@ -1245,7 +1246,7 @@ export default function HomePage() {
           </div>
 
           <div className={`immersive-equalizer${isPlaying ? " is-playing" : ""}`} aria-hidden="true">
-            {Array.from({ length: 32 }, (_, index) => (
+            {Array.from({ length: 20 }, (_, index) => (
               <i key={index} style={{ "--bar-height": `${7 + ((index * 13) % 25)}px`, "--bar-delay": `${(index % 9) * -0.13}s` } as React.CSSProperties} />
             ))}
           </div>
