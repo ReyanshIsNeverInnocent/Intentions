@@ -1215,11 +1215,18 @@ export default function HomePage() {
               </div>
               <div className="immersive-bottomline">
                 <span><AudioLines size={15} /> {isPlaying ? "Sound in motion" : "Your listening space"}</span>
+                <div className={`immersive-equalizer${isPlaying ? " is-playing" : ""}`} aria-hidden="true">
+                  {Array.from({ length: 20 }, (_, index) => (
+                    <i key={index} style={{ "--bar-height": `${7 + ((index * 13) % 25)}px`, "--bar-delay": `${(index % 9) * -0.13}s` } as React.CSSProperties} />
+                  ))}
+                </div>
                 <button
+                  type="button"
                   className={`immersive-like${likedIds.includes(currentId) ? " liked" : ""}`}
                   onClick={() => toggleLike(currentId)}
                   aria-label={likedIds.includes(currentId) ? "Unlike track" : "Like track"}
                   aria-pressed={likedIds.includes(currentId)}
+                  title={likedIds.includes(currentId) ? "Unlike track" : "Like track"}
                 >
                   <Heart size={17} fill={likedIds.includes(currentId) ? "currentColor" : "none"} />
                 </button>
@@ -1227,10 +1234,6 @@ export default function HomePage() {
             </div>
 
             <aside className="immersive-lyrics">
-              <div className="immersive-lyrics-heading">
-                <span className="lyrics-label">WORDS FOR THIS MOMENT</span>
-                <span>{formatTime(currentTime)} <i /> {formatTime(duration)}</span>
-              </div>
               <LyricsText
                 lines={lyricLines}
                 currentTime={currentTime}
@@ -1241,14 +1244,7 @@ export default function HomePage() {
                 audioElement={audioRefs.current[activeDeckRef.current]}
                 onSeek={seek}
               />
-              <div className="immersive-lyrics-footer">{currentTrack.title}<span>{currentTrack.artist}</span></div>
             </aside>
-          </div>
-
-          <div className={`immersive-equalizer${isPlaying ? " is-playing" : ""}`} aria-hidden="true">
-            {Array.from({ length: 20 }, (_, index) => (
-              <i key={index} style={{ "--bar-height": `${7 + ((index * 13) % 25)}px`, "--bar-delay": `${(index % 9) * -0.13}s` } as React.CSSProperties} />
-            ))}
           </div>
         </section>
       )}

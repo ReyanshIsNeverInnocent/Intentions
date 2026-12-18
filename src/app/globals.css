@@ -182,7 +182,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible
 .immersive-scene { position: absolute; z-index: 0; inset: 0; overflow: hidden; pointer-events: none; }
 .immersive-colorwash { position: absolute; inset: 0; background: radial-gradient(ellipse at 16% 17%, color-mix(in srgb, var(--accent) 20%, transparent), transparent 54%), radial-gradient(ellipse at 84% 78%, color-mix(in srgb, var(--accent) 15%, transparent), transparent 48%), linear-gradient(180deg, rgba(10,11,16,.12), rgba(10,11,16,.02) 46%, rgba(8,9,13,.4)); }
 .immersive-colorwash::after { position: absolute; inset: 0; background: radial-gradient(ellipse at center, transparent 18%, rgba(5,6,10,.2) 100%); content: ""; }
-.immersive-header, .immersive-layout, .immersive-equalizer { position: relative; z-index: 1; }
+.immersive-header, .immersive-layout { position: relative; z-index: 1; }
 .immersive-header { display: flex; flex: 0 0 auto; align-items: center; justify-content: space-between; }
 .immersive-brand { display: flex; align-items: center; gap: 11px; }
 .immersive-brand-mark { display: grid; width: 38px; height: 38px; overflow: hidden; place-items: center; border: 1px solid rgba(255,255,255,.24); border-radius: 12px; background: rgba(255,255,255,.08); }
@@ -212,21 +212,19 @@ button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible
 .immersive-progress > input::-moz-range-thumb { width: 7px; height: 7px; border: 2px solid #fff; border-radius: 50%; background: var(--accent); box-shadow: 0 0 10px color-mix(in srgb, var(--accent) 65%, transparent); }
 .immersive-progress > input::-moz-range-track { height: 4px; border: 0; border-radius: 99px; background: transparent; }
 .immersive-progress > div { display: flex; justify-content: space-between; margin-top: 8px; color: rgba(255,255,255,.62); font-family: var(--mono); font-size: 10px; font-variant-numeric: tabular-nums; }
-.immersive-bottomline { display: flex; width: min(100%, 510px); align-items: center; justify-content: space-between; margin-top: 10px; color: rgba(255,255,255,.6); font-size: 10px; font-weight: 800; }
-.immersive-bottomline > span { display: flex; align-items: center; gap: 7px; }
+.immersive-bottomline { display: grid; width: min(100%, 510px); grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 8px; margin-top: 10px; color: rgba(255,255,255,.6); font-size: 10px; font-weight: 800; }
+.immersive-bottomline > span { display: flex; min-width: 0; align-items: center; gap: 7px; white-space: nowrap; }
 .immersive-bottomline > span svg { color: var(--accent); }
 .immersive-like { display: grid; width: 34px; height: 34px; place-items: center; border: 0; border-radius: 50%; background: transparent; color: rgba(255,255,255,.64); }
 .immersive-like:hover, .immersive-like.liked { background: rgba(255,255,255,.08); color: var(--accent); }
+.immersive-bottomline > .immersive-equalizer { position: relative; display: flex; width: clamp(72px, 18vw, 148px); height: 34px; align-items: flex-end; justify-content: center; gap: 2px; margin: 0; padding-bottom: 3px; border-bottom: 1px solid color-mix(in srgb, var(--accent) 48%, rgba(255,255,255,.25)); opacity: .58; pointer-events: none; }
+.immersive-equalizer i { width: 2px; height: 2px; border-radius: 99px 99px 0 0; background: var(--accent); box-shadow: 0 0 8px color-mix(in srgb, var(--accent) 42%, transparent); transform: scaleY(.12); transform-origin: center bottom; }
+.immersive-equalizer.is-playing i { height: min(var(--bar-height), 25px); animation: immersive-bars 1.15s ease-in-out var(--bar-delay) infinite alternate; }
+.immersive-bottomline > .immersive-like { justify-self: end; position: relative; z-index: 1; }
+.immersive-like:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .immersive-lyrics { display: flex; width: 100%; height: min(65vh, 620px); min-height: 280px; flex-direction: column; padding: 0; border: 0; border-radius: 0; background: transparent; box-shadow: none; backdrop-filter: none; }
-.immersive-lyrics-heading { display: flex; flex: 0 0 auto; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 13px; }
-.immersive-lyrics-heading > span:last-child { display: flex; align-items: center; gap: 8px; color: rgba(255,255,255,.58); font-family: var(--mono); font-size: 9px; }
-.immersive-lyrics-heading i { width: 3px; height: 3px; border-radius: 50%; background: var(--accent); }
-.immersive-lyrics > .lyrics-scroll { margin-top: 4px; }
-.immersive-lyrics-footer { display: flex; flex: 0 0 auto; justify-content: space-between; gap: 14px; padding-top: 12px; color: rgba(255,255,255,.74); font-size: 10px; font-weight: 900; }
-.immersive-lyrics-footer span { overflow: hidden; color: rgba(255,255,255,.5); font-weight: 700; text-overflow: ellipsis; white-space: nowrap; }
-.immersive-equalizer { position: relative; display: flex; width: min(220px, 45vw); height: 36px; flex: 0 0 auto; align-items: flex-end; justify-content: center; gap: 4px; margin: 0 auto; padding-bottom: 3px; border-bottom: 1px solid color-mix(in srgb, var(--accent) 48%, rgba(255,255,255,.25)); opacity: .58; }
-.immersive-equalizer i { width: 3px; height: 2px; border-radius: 99px 99px 0 0; background: var(--accent); box-shadow: 0 0 8px color-mix(in srgb, var(--accent) 42%, transparent); transform: scaleY(.12); transform-origin: center bottom; }
-.immersive-equalizer.is-playing i { height: var(--bar-height); animation: immersive-bars 1.15s ease-in-out var(--bar-delay) infinite alternate; }
+.immersive-lyrics > .lyrics-scroll { margin: 0; scrollbar-width: none; }
+.immersive-lyrics > .lyrics-scroll::-webkit-scrollbar { display: none; }
 @keyframes immersive-arrive { from { opacity: 0; } to { opacity: 1; } }
 @keyframes immersive-bars { from { transform: scaleY(.12); } to { transform: scaleY(1); } }
 
@@ -433,7 +431,6 @@ button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible
   .immersive-track-copy { margin-top: 20px; }
   .immersive-track-copy h1 { font-size: clamp(29px, 6vw, 44px); }
   .immersive-lyrics { height: min(42vh, 380px); min-height: 230px; }
-  .immersive-equalizer { position: sticky; bottom: 0; width: 100%; }
 }
 
 @media (max-width: 850px) and (orientation: landscape) {
@@ -447,10 +444,11 @@ button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible
   .immersive-controls .big-play { width: 42px; height: 42px; border-radius: 14px; }
   .immersive-progress { margin-top: 10px; }
   .immersive-bottomline { margin-top: 3px; }
-  .immersive-lyrics { height: min(70vh, 340px); min-height: 190px; padding: 14px; }
+  .immersive-lyrics { height: min(70vh, 340px); min-height: 190px; }
   .immersive-lyrics .lyrics-lines { gap: 7px; padding: 12px 8px; }
   .immersive-lyrics .lyrics-line { font-size: 17px; }
-  .immersive-equalizer { height: 18px; }
+  .immersive-bottomline > .immersive-equalizer { height: 18px; }
+  .immersive-equalizer.is-playing i { height: min(var(--bar-height), 14px); }
 }
 
 @media (max-height: 500px) and (orientation: landscape) {
@@ -466,12 +464,11 @@ button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible
   .immersive-progress { margin-top: 7px; }
   .immersive-bottomline { margin-top: 0; }
   .immersive-like { width: 28px; height: 28px; }
-  .immersive-lyrics { height: min(72vh, 290px); min-height: 160px; padding: 11px; }
-  .immersive-lyrics-heading { padding-bottom: 8px; }
+  .immersive-lyrics { height: min(72vh, 290px); min-height: 160px; }
   .immersive-lyrics .lyrics-lines { gap: 5px; padding: 8px 6px; }
   .immersive-lyrics .lyrics-line { font-size: 15px; line-height: 1.35; }
-  .immersive-lyrics-footer { padding-top: 7px; }
-  .immersive-equalizer { height: 12px; }
+  .immersive-bottomline > .immersive-equalizer { height: 12px; }
+  .immersive-equalizer.is-playing i { height: min(var(--bar-height), 8px); }
 }
 
 @media (max-width: 560px) {
@@ -530,7 +527,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible
   .immersive-controls { gap: clamp(10px, 5vw, 20px); margin-top: 15px; }
   .immersive-controls .big-play { width: 48px; height: 48px; border-radius: 16px; }
   .immersive-progress { margin-top: 15px; }
-  .immersive-lyrics { height: 33vh; min-height: 210px; padding: 15px; border-radius: 19px; }
+  .immersive-lyrics { height: 33vh; min-height: 210px; }
   .immersive-lyrics .lyrics-line { font-size: 19px; }
 }
 
